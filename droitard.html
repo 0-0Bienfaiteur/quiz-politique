@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Suis-je un sale facho droitardé ? | Le test qui ne ment pas</title>
+  <meta name="description" content="10 questions tirées au sort pour savoir si vous êtes libéral assumé, réac en costard, ou franchement à droite de la droite."/>
+  <meta property="og:title" content="Suis-je un sale facho droitardé ?"/>
+  <meta property="og:description" content="Le test de positionnement à droite. 15 questions aléatoires, 4 profils, zéro filtre."/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFhMWExOCIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8dGV4dCB4PSIzMiIgeT0iNDYiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQ0IiBmb250LXdlaWdodD0iNzAwIgogICAgICAgIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxYTFhMTgiPj88L3RleHQ+Cjwvc3ZnPg=="/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#fafaf8;--bg2:#f2f1ee;--bg3:#e8e7e2;--text:#1a1a18;--text2:#5a5a54;--text3:#9a9990;--border:rgba(0,0,0,0.1);--border2:rgba(0,0,0,0.18);--radius-md:8px;--radius-lg:14px;}
+    @media(prefers-color-scheme:dark){:root{--bg:#18181a;--bg2:#222224;--bg3:#2c2c2f;--text:#f0f0ec;--text2:#a0a09a;--text3:#606058;--border:rgba(255,255,255,0.09);--border2:rgba(255,255,255,0.16);}}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+    .page{max-width:680px;margin:0 auto;padding:2rem 1.25rem 4rem;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text3);text-decoration:none;margin-bottom:1.5rem;transition:color 0.15s;}
+    .back-link:hover{color:var(--text2);}
+    .hero{text-align:center;padding:2.5rem 1.5rem 2rem;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-lg);margin-bottom:1.5rem;position:relative;overflow:hidden;transition:background 0.6s ease,border-color 0.6s ease;}
+    .hero::after{content:'🎩';position:absolute;font-size:120px;right:-20px;top:-15px;opacity:0.07;transform:rotate(-8deg);pointer-events:none;}
+    .hero-badge{display:inline-block;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--text2);border:0.5px solid var(--border2);padding:4px 14px;border-radius:99px;margin-bottom:1rem;}
+    .hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(22px,5vw,32px);line-height:1.2;margin-bottom:0.75rem;}
+    .hero h1 em{font-style:italic;color:var(--text2);}
+    .hero p{font-size:14px;color:var(--text2);max-width:440px;margin:0 auto;}
+    .ad-slot{width:100%;min-height:90px;background:var(--bg2);border:0.5px dashed var(--border2);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;margin:1.25rem 0;overflow:hidden;}
+    .progress-bar{height:3px;background:var(--bg3);border-radius:99px;overflow:hidden;margin-bottom:1rem;}
+    .progress-fill{height:100%;background:var(--text);border-radius:99px;transition:width 0.4s ease;}
+    .q-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text3);margin-bottom:0.5rem;}
+    .question-card{background:var(--bg);border:0.5px solid var(--border2);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1rem;}
+    .question-text{font-size:16px;font-weight:500;line-height:1.6;margin-bottom:1.25rem;}
+    .options{display:flex;flex-direction:column;gap:8px;}
+    .option{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border:0.5px solid var(--border);border-radius:var(--radius-md);cursor:pointer;font-size:14px;line-height:1.45;background:transparent;color:var(--text);text-align:left;width:100%;transition:border-color 0.15s,background 0.15s;font-family:inherit;}
+    .option:hover{border-color:var(--border2);background:var(--bg2);}
+    .option.selected{border-color:var(--text);background:var(--bg2);}
+    .option-dot{width:16px;height:16px;min-width:16px;border-radius:50%;border:0.5px solid var(--border2);display:flex;align-items:center;justify-content:center;margin-top:2px;transition:background 0.15s;}
+    .option.selected .option-dot{background:var(--text);border-color:var(--text);}
+    .option.selected .option-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--bg);}
+    .nav-row{display:flex;justify-content:flex-end;gap:12px;margin-top:0.75rem;}
+    .btn{padding:10px 22px;border-radius:var(--radius-md);font-size:14px;font-weight:500;cursor:pointer;border:0.5px solid var(--border2);background:transparent;color:var(--text);transition:background 0.15s,opacity 0.15s;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;}
+    .btn:hover{background:var(--bg2);}
+    .btn:disabled{opacity:0.3;cursor:default;pointer-events:none;}
+    .btn-primary{background:var(--text);color:var(--bg);border-color:var(--text);}
+    .btn-primary:hover{opacity:0.82;background:var(--text);}
+    .result-card{border:0.5px solid var(--border2);border-radius:var(--radius-lg);padding:2rem 1.5rem;background:var(--bg);text-align:center;}
+    .result-emoji{font-size:56px;display:block;margin-bottom:1rem;line-height:1;}
+    .result-title{font-family:'Playfair Display',Georgia,serif;font-size:24px;line-height:1.3;margin-bottom:0.5rem;}
+    .score-label{font-size:13px;color:var(--text2);font-weight:500;margin-bottom:0.75rem;}
+    .score-bar-wrap{height:8px;background:var(--bg3);border-radius:99px;overflow:hidden;margin:0.5rem 0 1.5rem;}
+    .score-bar-fill{height:100%;background:var(--text);border-radius:99px;transition:width 1s cubic-bezier(.4,0,.2,1);}
+    .result-desc{font-size:15px;color:var(--text2);line-height:1.75;max-width:500px;margin:0 auto 1.75rem;text-align:left;}
+    .breakdown{display:flex;flex-direction:column;gap:6px;margin:0 0 1.5rem;text-align:left;}
+    .breakdown-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:7px 12px;background:var(--bg2);border-radius:var(--radius-md);}
+    .bd-label{color:var(--text2);}
+    .bd-val{font-weight:500;letter-spacing:0.05em;}
+    .don-section{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin-top:1.5rem;text-align:center;}
+    .don-section h3{font-size:16px;font-weight:500;margin-bottom:0.4rem;}
+    .don-section p{font-size:13px;color:var(--text2);margin-bottom:1.25rem;}
+    .don-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+    .btn-kofi{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:var(--radius-md);font-size:14px;font-weight:500;text-decoration:none;background:#29abe0;color:#fff;transition:opacity 0.15s;}
+    .btn-kofi:hover{opacity:0.85;}
+    .btn-tipeee{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:var(--radius-md);font-size:14px;font-weight:500;text-decoration:none;background:#f97316;color:#fff;transition:opacity 0.15s;}
+    .btn-tipeee:hover{opacity:0.85;}
+    .books-section{margin-top:1.5rem;}
+    .books-title{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:0.09em;color:var(--text3);margin-bottom:0.75rem;text-align:center;}
+    .books-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;}
+    .book-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-md);padding:12px;text-decoration:none;color:var(--text);transition:border-color 0.15s,background 0.15s;display:flex;flex-direction:column;gap:4px;}
+    .book-card:hover{border-color:var(--border2);background:var(--bg3);}
+    .book-cover{font-size:28px;margin-bottom:4px;line-height:1;}
+    .book-title{font-size:13px;font-weight:500;line-height:1.35;}
+    .book-author{font-size:11px;color:var(--text3);}
+    .book-tag{font-size:10px;color:var(--text3);border:0.5px solid var(--border);display:inline-block;padding:2px 7px;border-radius:99px;margin-top:4px;width:fit-content;}
+    .float-don{position:fixed;bottom:24px;right:20px;z-index:999;display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
+    .float-don a{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:500;text-decoration:none;color:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.18);transition:opacity 0.15s,transform 0.15s;}
+    .float-don a:hover{opacity:0.88;transform:translateY(-1px);}
+    .float-don .fk{background:#29abe0;}
+    .float-don .ft{background:#f97316;}
+    footer{text-align:center;margin-top:3rem;padding-top:1.5rem;border-top:0.5px solid var(--border);font-size:12px;color:var(--text3);}
+    footer a{color:var(--text3);}
+    @media(max-width:480px){.don-btns{flex-direction:column;align-items:center;}.float-don{bottom:16px;right:12px;}}
+  </style>
+</head>
+<body>
+<div class="float-don">
+  <a class="fk" href="https://ko-fi.com/Bienfaiteur" target="_blank" rel="noopener">☕ Café</a>
+  <a class="ft" href="https://fr.tipeee.com/user/shak-3" target="_blank" rel="noopener">💛 Tip</a>
+</div>
+<div class="page">
+  <a class="back-link" href="index.html">← Retour à l'accueil</a>
+  <div class="hero" id="hero">
+    <div class="hero-badge">Test de positionnement politique</div>
+    <h1>Suis-je un <em>sale facho droitardé</em> ?</h1>
+    <p>10 questions tirées au sort. Résultats sans appel.</p>
+  </div>
+  <div id="quiz-view">
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <div class="q-meta"><span id="q-counter">Question 1 / 10</span></div>
+    <div class="question-card">
+      <div class="question-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-primary" id="btn-next" onclick="nextQ()" disabled>Suivant →</button>
+    </div>
+  </div>
+  <div id="result-view" style="display:none;"></div>
+  <footer>
+    <p>Un quiz fait pour rigoler — ne virez personne en fonction de vos résultats.</p>
+    <p style="margin-top:6px;">Soutenir : <a href="https://ko-fi.com/Bienfaiteur" target="_blank">Ko-fi</a> · <a href="https://fr.tipeee.com/user/shak-3" target="_blank">Tipeee</a> · <a href="index.html">Autres quiz</a></p>
+  </footer>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// BANQUE DE 100 QUESTIONS — SALE DROITARD
+// pts : 0 = pas du tout droitard, 3 = droitard hardcore
+// ═══════════════════════════════════════════════════════
+const BANK = [
+
+  // ── FISCALITÉ & ÉTAT ───────────────────────────────
+  { cat:"Fiscalité", q:"On vous annonce une hausse d'impôts pour financer les hôpitaux. Vous…",
+    options:[{text:"Approuvez — les services publics ont besoin de financement.",pts:0},{text:"Acceptez si c'est bien ciblé sur les hauts revenus.",pts:1},{text:"Protestez — l'État devrait d'abord réduire ses dépenses.",pts:2},{text:"Partagez immédiatement un thread sur le gaspillage de l'argent public.",pts:3}]},
+
+  { cat:"Fiscalité", q:"Votre rapport à l'impôt sur la fortune ?",
+    options:[{text:"Indispensable pour réduire les inégalités.",pts:0},{text:"Utile mais la mise en œuvre est complexe.",pts:1},{text:"Contre-productif — les riches partent et ça rapporte peu.",pts:2},{text:"Une punition du succès qui devrait être définitivement supprimée.",pts:3}]},
+
+  { cat:"Fiscalité", q:"L'État français dépense 57% du PIB. C'est…",
+    options:[{text:"Un investissement dans le modèle social français.",pts:0},{text:"Beaucoup, mais ça finance des services essentiels.",pts:1},{text:"Trop élevé — le privé ferait mieux pour moins cher.",pts:2},{text:"Une catastrophe économique qui étouffe la croissance et la liberté.",pts:3}]},
+
+  { cat:"Fiscalité", q:"Un ami refuse de payer des impôts en cash sous la table. Vous…",
+    options:[{text:"Trouvez que c'est malhonnête et dommageable.",pts:0},{text:"Comprenez la logique même si vous ne le feriez pas.",pts:1},{text:"Dites que quand le fisc prend autant, on comprend.",pts:2},{text:"Expliquez que l'évasion fiscale des particuliers est une résistance légitime à la confiscation.",pts:3}]},
+
+  { cat:"Fiscalité", q:"Votre position sur la flat tax universelle (tout le monde paie le même %) ?",
+    options:[{text:"Injuste — les plus riches doivent contribuer davantage en proportion.",pts:0},{text:"Intéressant sur le papier mais difficile socialement.",pts:1},{text:"Une bonne idée pour simplifier et rendre le système plus lisible.",pts:2},{text:"La meilleure réforme fiscale possible — équitable et efficace.",pts:3}]},
+
+  { cat:"Fiscalité", q:"Un entrepreneur vous dit qu'il délocalise pour payer moins d'impôts. Vous…",
+    options:[{text:"Trouvez ça scandaleux — il devrait contribuer là où il crée de la valeur.",pts:0},{text:"Comprenez le calcul même si c'est regrettable.",pts:1},{text:"Pensez que c'est la faute d'un système fiscal trop lourd.",pts:2},{text:"Dites que c'est une décision rationnelle et que c'est à l'État de s'adapter.",pts:3}]},
+
+  { cat:"Fiscalité", q:"Votre avis sur les niches fiscales pour les investisseurs ?",
+    options:[{text:"Un scandale qui profite aux riches.",pts:0},{text:"Utiles si elles financent des projets d'intérêt général.",pts:1},{text:"Un outil légitime pour orienter l'investissement privé.",pts:2},{text:"Insuffisantes — on devrait en créer davantage pour libérer l'investissement.",pts:3}]},
+
+  // ── ÉCONOMIE & MARCHÉ ──────────────────────────────
+  { cat:"Économie", q:"On vous demande ce qu'est le marché libre. C'est…",
+    options:[{text:"Un système à encadrer fortement pour éviter les abus.",pts:0},{text:"Utile mais incomplet sans État régulateur.",pts:1},{text:"La meilleure façon d'allouer les ressources connue à ce jour.",pts:2},{text:"La solution à presque tous les problèmes que l'État crée.",pts:3}]},
+
+  { cat:"Économie", q:"Privatiser EDF serait…",
+    options:[{text:"Une catastrophe pour les consommateurs et la souveraineté énergétique.",pts:0},{text:"Un risque élevé qui mérite débat sérieux.",pts:1},{text:"Une option à étudier pour gagner en efficacité.",pts:2},{text:"Une évidence — l'État est un mauvais gestionnaire.",pts:3}]},
+
+  { cat:"Économie", q:"Votre avis sur le salaire minimum ?",
+    options:[{text:"Il devrait être augmenté significativement.",pts:0},{text:"Nécessaire mais à augmenter prudemment.",pts:1},{text:"Un frein à l'embauche des moins qualifiés — à modérer.",pts:2},{text:"Il devrait être supprimé et laissé à la négociation libre.",pts:3}]},
+
+  { cat:"Économie", q:"L'Uberisation de l'économie, c'est…",
+    options:[{text:"Une précarisation déguisée en indépendance.",pts:0},{text:"Utile pour les consommateurs mais dangereux pour les travailleurs.",pts:1},{text:"Une flexibilité dont beaucoup de travailleurs ont besoin.",pts:2},{text:"La libération du travail des contraintes du salariat archaïque.",pts:3}]},
+
+  { cat:"Économie", q:"Que pensez-vous de la retraite par capitalisation ?",
+    options:[{text:"Dangereux — laisse les retraites aux aléas des marchés.",pts:0},{text:"Peut compléter la répartition mais ne doit pas la remplacer.",pts:1},{text:"Un système plus juste où chacun capitalise pour soi.",pts:2},{text:"La seule solution viable à long terme — la répartition est condamnée.",pts:3}]},
+
+  { cat:"Économie", q:"Face à une faillite d'entreprise, l'État doit…",
+    options:[{text:"Intervenir pour protéger les emplois si l'entreprise est stratégique.",pts:0},{text:"Aider temporairement avec des conditions strictes.",pts:1},{text:"Laisser le marché décider — les mauvaises entreprises doivent mourir.",pts:2},{text:"Se tenir à l'écart — les renflouages créent de l'aléa moral.",pts:3}]},
+
+  { cat:"Économie", q:"Votre position sur la dérégulation des marchés financiers ?",
+    options:[{text:"La dérégulation est la cause des crises — il faut plus de contrôle.",pts:0},{text:"La régulation est nécessaire mais peut être allégée intelligemment.",pts:1},{text:"Trop de régulation étouffe l'innovation financière.",pts:2},{text:"Les marchés s'autorégulent mieux que les bureaucrates.",pts:3}]},
+
+  // ── BOURSE & FINANCE ───────────────────────────────
+  { cat:"Bourse & Finance", q:"Un ami vous dit fièrement qu'il a gagné 3000€ en bourse ce mois-ci. Vous…",
+    options:[{text:"Vous interrogez sur d'où vient cet argent et qui l'a perdu.",pts:0},{text:"Êtes content pour lui mais restez prudent sur les risques.",pts:1},{text:"Le félicitez et lui demandez sa stratégie.",pts:2},{text:"Êtes jaloux de ne pas avoir investi plus — vous ouvrez votre app de trading.",pts:3}]},
+
+  { cat:"Bourse & Finance", q:"Les dividendes d'un actionnaire, c'est…",
+    options:[{text:"Du revenu non-travaillé qui creuse les inégalités.",pts:0},{text:"La récompense d'un risque pris, mais parfois excessif.",pts:1},{text:"La juste rémunération d'un capital investi.",pts:2},{text:"Exactement ce qui devrait être taxé moins — c'est le moteur de l'investissement.",pts:3}]},
+
+  { cat:"Bourse & Finance", q:"Elon Musk possède 200 milliards de dollars. C'est…",
+    options:[{text:"Scandaleux — cette concentration de richesse est un problème démocratique.",pts:0},{text:"Beaucoup, mais il a créé des emplois et innové.",pts:1},{text:"Le résultat de son génie entrepreneurial et de sa prise de risque.",pts:2},{text:"Mérité — il a révolutionné l'automobile, l'espace et les télécoms.",pts:3}]},
+
+  { cat:"Bourse & Finance", q:"Un fonds de private equity rachète une chaîne de cliniques. Vous…",
+    options:[{text:"Êtes scandalisé — la santé ne peut pas être un actif financier.",pts:0},{text:"Êtes inquiet pour la qualité des soins et les conditions de travail.",pts:1},{text:"Pensez que ça peut améliorer la gestion si bien régulé.",pts:2},{text:"Voyez un acteur efficace qui peut optimiser là où la gestion publique échoue.",pts:3}]},
+
+  { cat:"Bourse & Finance", q:"On vous parle du CAC 40 en hausse de 3%. Vous…",
+    options:[{text:"Demandez combien d'emplois ont été supprimés pour atteindre ce chiffre.",pts:0},{text:"Notez que l'économie réelle et la bourse ne sont pas toujours alignées.",pts:1},{text:"Vérifiez l'impact sur votre portefeuille.",pts:2},{text:"Souriez et fêtez la performance de vos ETF.",pts:3}]},
+
+  { cat:"Bourse & Finance", q:"Un trader vous explique ses stratégies de court terme. Vous…",
+    options:[{text:"Pensez que le trading spéculatif devrait être taxé lourdement.",pts:0},{text:"Trouvez ça fascinant mais socialement discutable.",pts:1},{text:"Écoutez attentivement — c'est utile à la liquidité des marchés.",pts:2},{text:"Prenez des notes et l'ajoutez sur LinkedIn.",pts:3}]},
+
+  { cat:"Bourse & Finance", q:"Votre avis sur la taxe Tobin (taxe sur les transactions financières) ?",
+    options:[{text:"Indispensable pour freiner la spéculation et financer les biens publics.",pts:0},{text:"Utile si bien conçue et coordonnée internationalement.",pts:1},{text:"Une mauvaise idée qui va chasser la liquidité vers d'autres places.",pts:2},{text:"Une idéologie anti-marché déguisée en mesure technique.",pts:3}]},
+
+  { cat:"Bourse & Finance", q:"Vous avez 10 000€ d'épargne. Vous les mettez…",
+    options:[{text:"Dans une coopérative locale ou une NEF éthique.",pts:0},{text:"En livret A ou assurance-vie prudente.",pts:1},{text:"Dans un PEA avec des ETF diversifiés.",pts:2},{text:"Dans des actions individuelles, de l'or et un peu de crypto.",pts:3}]},
+
+  { cat:"Bourse & Finance", q:"Les paradis fiscaux, c'est…",
+    options:[{text:"Un vol légalisé qui prive les États de ressources vitales.",pts:0},{text:"Un scandale à combattre par plus de coopération internationale.",pts:1},{text:"Le résultat de la concurrence fiscale entre États souverains.",pts:2},{text:"La liberté de placer son argent là où il est le mieux traité.",pts:3}]},
+
+  { cat:"Bourse & Finance", q:"La règle d'or budgétaire (pas de déficit) vous semble…",
+    options:[{text:"Idéologique — l'État doit pouvoir investir même en déficit.",pts:0},{text:"Utile comme guide mais pas comme dogme absolu.",pts:1},{text:"Nécessaire pour la discipline budgétaire.",pts:2},{text:"La seule façon de forcer les gouvernements à arrêter de dilapider.",pts:3}]},
+
+  { cat:"Bourse & Finance", q:"Votre réaction à la phrase « le marché s'en occupera » ?",
+    options:[{text:"Rires nerveux — le marché a besoin d'être régulé.",pts:0},{text:"Parfois vrai, mais il faut définir le cadre.",pts:1},{text:"Souvent juste — le marché traite l'information mieux que la planification.",pts:2},{text:"Presque toujours vrai — la main invisible d'Adam Smith reste d'actualité.",pts:3}]},
+
+  { cat:"Bourse & Finance", q:"On vous parle de fintech qui veut « disrupter » les banques. Vous…",
+    options:[{text:"Pensez aux risques pour les consommateurs et la stabilité financière.",pts:0},{text:"Voyez l'intérêt mais restez prudent sur la régulation.",pts:1},{text:"Êtes enthousiaste — la concurrence fait baisser les prix.",pts:2},{text:"Investissez immédiatement dans leur levée de fonds.",pts:3}]},
+
+  { cat:"Bourse & Finance", q:"Goldman Sachs recrute sur votre campus. Vous…",
+    options:[{text:"Distribuez des tracts sur leur rôle dans la crise de 2008.",pts:0},{text:"N'êtes pas intéressé mais ne jugez pas ceux qui postulent.",pts:1},{text:"Envoyez votre CV — c'est une expérience formatrice.",pts:2},{text:"Avez préparé votre candidature depuis 6 mois.",pts:3}]},
+
+  { cat:"Bourse & Finance", q:"Une IPO (introduction en bourse) d'une startup valorisée 2 milliards. Vous…",
+    options:[{text:"Vous demandez si elle est rentable et ce que ça implique pour les employés.",pts:0},{text:"Êtes sceptique sur la valorisation mais curieux.",pts:1},{text:"Regardez si vous pouvez participer à l'offre.",pts:2},{text:"Êtes excité et vous positionnez dès l'ouverture.",pts:3}]},
+
+  // ── IMMIGRATION & IDENTITÉ ─────────────────────────
+  { cat:"Immigration", q:"Votre position sur l'immigration économique ?",
+    options:[{text:"Elle enrichit le pays culturellement et économiquement.",pts:0},{text:"Utile mais à gérer avec des critères clairs.",pts:1},{text:"À limiter fortement — priorité aux nationaux pour l'emploi.",pts:2},{text:"La France est pleine — il faut une pause totale de l'immigration.",pts:3}]},
+
+  { cat:"Immigration", q:"On parle de « préférence nationale » dans l'emploi. C'est…",
+    options:[{text:"Une idée discriminatoire et illégale au regard du droit européen.",pts:0},{text:"Compréhensible politiquement mais inapplicable légalement.",pts:1},{text:"Une priorité légitime pour les contribuables français.",pts:2},{text:"Une évidence — la France pour les Français d'abord.",pts:3}]},
+
+  { cat:"Immigration", q:"Face à la crise des migrants en Méditerranée. Vous…",
+    options:[{text:"Plaidez pour plus de voies légales d'immigration et de sauvetage.",pts:0},{text:"Êtes partagé entre humanité et gestion des flux.",pts:1},{text:"Dites qu'on ne peut pas accueillir toute la misère du monde.",pts:2},{text:"Pensez que les gardes-côtes ne devraient pas encourager les départs.",pts:3}]},
+
+  { cat:"Immigration", q:"Le regroupement familial selon vous…",
+    options:[{text:"Est un droit fondamental et une obligation humanitaire.",pts:0},{text:"Doit exister mais avec des conditions raisonnables.",pts:1},{text:"Devrait être fortement restreint pour maîtriser les flux.",pts:2},{text:"Devrait être suspendu — c'est un vecteur de migration incontrôlée.",pts:3}]},
+
+  { cat:"Immigration", q:"Votre avis sur l'identité nationale ?",
+    options:[{text:"Une construction historique qui doit évoluer avec la société.",pts:0},{text:"Importante mais inclusive et ouverte.",pts:1},{text:"À défendre activement face au multiculturalisme.",pts:2},{text:"Un socle civilisationnel à préserver coûte que coûte.",pts:3}]},
+
+  // ── SÉCURITÉ & ORDRE ───────────────────────────────
+  { cat:"Sécurité", q:"Face à la délinquance, vous préférez…",
+    options:[{text:"Traiter les causes sociales : pauvreté, éducation, discrimination.",pts:0},{text:"Une combinaison de prévention et de sanction.",pts:1},{text:"Plus de police, de sanctions fermes et moins de sursis.",pts:2},{text:"Des peines plancher, la tolérance zéro et davantage de prisons.",pts:3}]},
+
+  { cat:"Sécurité", q:"Votre avis sur la vidéosurveillance dans les villes ?",
+    options:[{text:"Un outil liberticide dont l'efficacité est douteuse.",pts:0},{text:"Utile mais à encadrer strictement.",pts:1},{text:"Indispensable pour la sécurité des citoyens.",pts:2},{text:"On devrait en déployer beaucoup plus — rien à cacher, rien à craindre.",pts:3}]},
+
+  { cat:"Sécurité", q:"Un manifestant bloque une autoroute. Vous…",
+    options:[{text:"Comprenez la démarche même si la méthode est gênante.",pts:0},{text:"Êtes partagé entre droit à manifester et droit de circuler.",pts:1},{text:"Pensez qu'il devrait être sanctionné fermement.",pts:2},{text:"Appelez la police et espérez une garde à vue.",pts:3}]},
+
+  { cat:"Sécurité", q:"Votre position sur le port d'armes pour les civils ?",
+    options:[{text:"Très mauvaise idée — ça augmente la violence.",pts:0},{text:"Inutile en France avec notre modèle de sécurité.",pts:1},{text:"Devrait être facilité pour la légitime défense.",pts:2},{text:"Un droit fondamental — chaque citoyen devrait pouvoir se défendre.",pts:3}]},
+
+  // ── SOCIÉTÉ & VALEURS ─────────────────────────────
+  { cat:"Société", q:"Votre réaction au mot « mérite » ?",
+    options:[{text:"Un mythe libéral qui ignore les inégalités de départ.",pts:0},{text:"Une notion réelle mais à nuancer selon le contexte.",pts:1},{text:"Une valeur fondamentale — on récolte ce qu'on sème.",pts:2},{text:"Le principe de base de toute société saine — sans ça, c'est l'assistanat.",pts:3}]},
+
+  { cat:"Société", q:"Votre avis sur l'assistanat ?",
+    options:[{text:"Un terme stigmatisant pour des personnes dans la nécessité.",pts:0},{text:"Il y a des abus mais globalement le système protège les plus fragiles.",pts:1},{text:"Un problème réel qui décourage le travail et coûte cher.",pts:2},{text:"Un fléau qui crée une classe de dépendants à l'État.",pts:3}]},
+
+  { cat:"Société", q:"La semaine de 4 jours, c'est…",
+    options:[{text:"Une avancée sociale nécessaire et prouvée efficace.",pts:0},{text:"Intéressant dans certains secteurs à expérimenter.",pts:1},{text:"Une utopie qui va plomber la compétitivité.",pts:2},{text:"Du travail en moins pour le même salaire — le rêve des fainéants.",pts:3}]},
+
+  { cat:"Société", q:"On évoque la retraite à 60 ans. Vous…",
+    options:[{text:"Êtes pour — les gens ont le droit de profiter de leur vie.",pts:0},{text:"Ça dépend des métiers et de leur pénibilité.",pts:1},{text:"C'est irresponsable financièrement avec l'allongement de la vie.",pts:2},{text:"On n'a pas les moyens — à 67 ans minimum et heureux encore.",pts:3}]},
+
+  { cat:"Société", q:"Votre avis sur le service militaire obligatoire ?",
+    options:[{text:"Une contrainte liberticide dans une démocratie moderne.",pts:0},{text:"Inutile militairement mais utile socialement.",pts:1},{text:"Devrait être rétabli — ça forgerait le caractère.",pts:2},{text:"Obligatoire et long — ça remettrait les jeunes dans le droit chemin.",pts:3}]},
+
+  { cat:"Société", q:"Un mendiant vous demande de l'argent. Vous…",
+    options:[{text:"Donnez — c'est une question de dignité.",pts:0},{text:"Donnez parfois, pas toujours.",pts:1},{text:"Préférez donner à des associations qui font du travail sérieux.",pts:2},{text:"Pensez qu'il faudrait des centres d'hébergement obligatoires plutôt que l'aumône.",pts:3}]},
+
+  { cat:"Société", q:"Votre rapport à l'autorité en général ?",
+    options:[{text:"L'autorité doit se justifier pour être respectée.",pts:0},{text:"Elle est nécessaire mais doit rendre des comptes.",pts:1},{text:"Trop remise en cause — ça fragilise le lien social.",pts:2},{text:"Elle n'est plus assez respectée — c'est la source de tous nos problèmes.",pts:3}]},
+
+  // ── MÉDIAS & CULTURE ───────────────────────────────
+  { cat:"Médias", q:"Votre source d'info principale ?",
+    options:[{text:"Médiapart, Le Monde diplo, podcasts militants.",pts:0},{text:"Le Monde, L'Obs, avec un regard critique.",pts:1},{text:"Le Figaro, Les Échos, CNews pour équilibrer.",pts:2},{text:"Valeurs Actuelles, BFM Business et des comptes Twitter conservateurs.",pts:3}]},
+
+  { cat:"Médias", q:"On parle de « cancel culture ». C'est…",
+    options:[{text:"Un terme utilisé pour disqualifier les victimes.",pts:0},{text:"Parfois légitime, parfois excessif.",pts:1},{text:"Une chasse aux sorcières qui menace la liberté d'expression.",pts:2},{text:"La tyrannie de la minorité bruyante sur la majorité silencieuse.",pts:3}]},
+
+  { cat:"Médias", q:"Le service public audiovisuel selon vous…",
+    options:[{text:"Indispensable pour une information indépendante des marchés.",pts:0},{text:"Utile mais à réformer pour plus d'efficacité.",pts:1},{text:"Trop coûteux et partial — à réduire.",pts:2},{text:"À privatiser — pourquoi les contribuables financeraient France TV?",pts:3}]},
+
+  { cat:"Médias", q:"Votre avis sur l'écriture inclusive ?",
+    options:[{text:"Un outil pour rendre la langue plus égalitaire.",pts:0},{text:"Bonne intention mais trop complexe.",pts:1},{text:"Illisible et contre-productive.",pts:2},{text:"Un massacre de la langue française imposé par une minorité idéologique.",pts:3}]},
+
+  { cat:"Médias", q:"Le terme « woke » dans un débat, ça veut dire…",
+    options:[{text:"Être attentif aux injustices systémiques.",pts:0},{text:"Un mot fourre-tout qui recouvre des réalités diverses.",pts:1},{text:"Une idéologie importée qui divise plutôt qu'elle n'unit.",pts:2},{text:"La menace principale pour nos valeurs et notre civilisation.",pts:3}]},
+
+  // ── ÉDUCATION ─────────────────────────────────────
+  { cat:"Éducation", q:"Votre avis sur l'école privée ?",
+    options:[{text:"Elle accentue les inégalités — l'école publique doit être la norme.",pts:0},{text:"Chacun choisit mais elle ne devrait pas être subventionnée.",pts:1},{text:"Un choix légitime pour les parents qui préfèrent d'autres pédagogies.",pts:2},{text:"Le modèle à généraliser — la concurrence améliore les résultats.",pts:3}]},
+
+  { cat:"Éducation", q:"La carte scolaire, c'est…",
+    options:[{text:"Un outil pour mixer les milieux sociaux.",pts:0},{text:"Un principe bon mais à assouplir intelligemment.",pts:1},{text:"Un frein à la liberté des parents — à supprimer.",pts:2},{text:"Une idéologie égalitariste qui sacrifie les enfants sur l'autel du collectivisme.",pts:3}]},
+
+  { cat:"Éducation", q:"Face à des élèves perturbateurs dans une classe. Vous préférez…",
+    options:[{text:"Comprendre les causes et adapter l'accompagnement.",pts:0},{text:"Sanction graduée avec suivi renforcé.",pts:1},{text:"Exclusion rapide pour protéger le reste de la classe.",pts:2},{text:"Retour au règlement strict — punitions collectives si nécessaire.",pts:3}]},
+
+  // ── ENVIRONNEMENT ─────────────────────────────────
+  { cat:"Environnement", q:"Face au changement climatique, la priorité c'est…",
+    options:[{text:"Une transformation profonde du système économique.",pts:0},{text:"Un accord international ambitieux avec vraie contrainte.",pts:1},{text:"L'innovation technologique — le nucléaire, le captage CO2.",pts:2},{text:"D'abord vérifier que c'est vraiment dû à l'homme avant de détruire notre économie.",pts:3}]},
+
+  { cat:"Environnement", q:"Votre avis sur la chasse ?",
+    options:[{text:"Une pratique à fortement réguler voire interdire.",pts:0},{text:"Un droit à encadrer avec plus de sécurité et d'éthique.",pts:1},{text:"Une tradition à défendre contre les attaques des écologistes urbains.",pts:2},{text:"Un pilier de la ruralité et de la culture française à protéger absolument.",pts:3}]},
+
+  { cat:"Environnement", q:"Le nucléaire civil, c'est…",
+    options:[{text:"Un risque inacceptable — à fermer au plus vite.",pts:0},{text:"Un mal nécessaire à court terme, à remplacer par le renouvelable.",pts:1},{text:"La meilleure énergie décarbonée disponible aujourd'hui.",pts:2},{text:"La solution — construire 20 EPR immédiatement.",pts:3}]},
+
+  { cat:"Environnement", q:"Un ami prend l'avion 8 fois par an pour le travail. Vous…",
+    options:[{text:"Lui parlez de son impact carbone.",pts:0},{text:"Ne dites rien — c'est sa vie professionnelle.",pts:1},{text:"Trouvez que la culpabilisation écolo est épuisante.",pts:2},{text:"Pensez que les contraintes aériennes écologiques vont tuer le commerce.",pts:3}]},
+
+  // ── INTERNATIONAL ─────────────────────────────────
+  { cat:"International", q:"Votre vision de l'Union européenne ?",
+    options:[{text:"Un projet à approfondir pour contrebalancer les grandes puissances.",pts:0},{text:"Utile mais trop libérale — à refonder.",pts:1},{text:"A trop empiété sur la souveraineté nationale.",pts:2},{text:"Un projet supranational non-élu qui devrait rendre les compétences aux nations.",pts:3}]},
+
+  { cat:"International", q:"Votre avis sur l'OTAN ?",
+    options:[{text:"Une alliance militaire américaine que l'Europe devrait quitter.",pts:0},{text:"Nécessaire mais l'Europe doit développer sa propre défense.",pts:1},{text:"Indispensable à la sécurité européenne.",pts:2},{text:"Le bouclier de la civilisation occidentale — à renforcer.",pts:3}]},
+
+  { cat:"International", q:"Face aux migrants économiques, vous pensez que la France doit…",
+    options:[{text:"Régulariser et intégrer — ils fuient des inégalités que nous avons créées.",pts:0},{text:"Distinguer réfugiés et migrants économiques avec plus de nuance.",pts:1},{text:"Renvoyer les déboutés du droit d'asile fermement.",pts:2},{text:"Fermer les frontières et procéder à des renvois massifs.",pts:3}]},
+
+  // ── BONUS ─────────────────────────────────────────
+  { cat:"Bonus", q:"Votre définition de la liberté ?",
+    options:[{text:"Impossible sans émancipation des dominations économiques.",pts:0},{text:"La liberté individuelle encadrée par la solidarité collective.",pts:1},{text:"Pouvoir faire ce qu'on veut sans que l'État s'en mêle.",pts:2},{text:"La liberté d'entreprendre, de posséder et de transmettre.",pts:3}]},
+
+  { cat:"Bonus", q:"Un livre que vous recommanderiez à tout le monde ?",
+    options:[{text:"Le Capital au XXIe siècle de Piketty.",pts:0},{text:"L'Étrange défaite de Marc Bloch.",pts:1},{text:"The Wealth of Nations d'Adam Smith.",pts:2},{text:"The Road to Serfdom de Friedrich Hayek.",pts:3}]},
+
+  { cat:"Bonus", q:"Un milliardaire décide de construire des abris anti-atomiques privés. Vous…",
+    options:[{text:"Voyez la faillite du modèle — si les riches fuient les catastrophes, c'est le système qui est en cause.",pts:0},{text:"Trouvez ça choquant mais compréhensible.",pts:1},{text:"Pensez que chacun dépense son argent comme il veut.",pts:2},{text:"Trouvez l'idée brillante et cherchez à y accéder aussi.",pts:3}]},
+
+  { cat:"Bonus", q:"Comment vous décrivez-vous politiquement ?",
+    options:[{text:"À gauche, clairement.",pts:0},{text:"Centre — ni extrême, ni sectaire.",pts:1},{text:"Libéral-conservateur ou droite classique.",pts:2},{text:"Franchement à droite et fier de l'assumer.",pts:3}]},
+
+  { cat:"Bonus", q:"Votre rapport à la tradition ?",
+    options:[{text:"Les traditions perpétuent souvent des injustices — à questionner.",pts:0},{text:"Certaines valent la peine d'être gardées, d'autres non.",pts:1},{text:"Un socle précieux à transmettre.",pts:2},{text:"Le fondement de toute société stable — le progrès sans racines est du vide.",pts:3}]},
+
+  { cat:"Bonus", q:"On vous dit que la France est en déclin. Vous…",
+    options:[{text:"Pensez que c'est un discours utilisé pour justifier des régressions sociales.",pts:0},{text:"Voyez des points de fragilité réels mais aussi des atouts.",pts:1},{text:"Êtes inquiet — nos indicateurs économiques et sécuritaires se dégradent.",pts:2},{text:"En êtes convaincu et pensez qu'il faut un sursaut national urgent.",pts:3}]},
+
+  { cat:"Bonus", q:"Votre avis sur les élites françaises (ENA, grandes écoles…) ?",
+    options:[{text:"Un système de reproduction sociale qui perpétue les inégalités.",pts:0},{text:"Une méritocratie imparfaite à réformer.",pts:1},{text:"Des institutions qui forment des gens compétents.",pts:2},{text:"La crème de notre pays — à valoriser plutôt qu'à détester.",pts:3}]},
+
+  { cat:"Bonus", q:"Votre réaction face au terme « solidarité nationale » ?",
+    options:[{text:"Un principe fondamental que le néolibéralisme démantèle.",pts:0},{text:"Important mais à financer de façon plus juste.",pts:1},{text:"Souvent un prétexte pour prendre aux uns ce qu'on donne aux autres.",pts:2},{text:"Un beau concept qui cache la dépendance et le clientélisme d'État.",pts:3}]},
+
+  { cat:"Bonus", q:"On vous propose un poste de haut fonctionnaire à Bercy. Vous…",
+    options:[{text:"Acceptez — c'est un moyen de changer les choses de l'intérieur.",pts:0},{text:"Hésitez — intéressant mais loin du terrain.",pts:1},{text:"Préférez le privé — plus stimulant et mieux payé.",pts:2},{text:"Refusez — vous n'avez pas envie de gérer le déclin administré.",pts:3}]},
+
+  { cat:"Bonus", q:"Votre avis sur la laïcité à la française ?",
+    options:[{text:"Un modèle à assouplir pour respecter toutes les religions.",pts:0},{text:"Un principe fondamental à défendre avec nuance.",pts:1},{text:"À appliquer plus strictement dans tous les espaces publics.",pts:2},{text:"Un rempart contre l'islamisation que certains refusent de défendre.",pts:3}]},
+
+  { cat:"Bonus", q:"En fin de repas, on parle politique. Vous êtes le plus…",
+    options:[{text:"À gauche de la table, systématiquement.",pts:0},{text:"Au centre, essayant de rétablir un peu de nuance.",pts:1},{text:"À droite, défendant des positions que la plupart trouvent trop libérales.",pts:2},{text:"À droite de la droite — vous avez perdu deux amis ce soir.",pts:3}]},
+];
+
+// ═══════════════════════════════════════
+// CONFIG & PROFILS
+// ═══════════════════════════════════════
+const NB_QUESTIONS = 10;
+
+const booksPerProfile = {
+  0:[
+    {emoji:"📕",title:"Le Capital",author:"K. Marx",tag:"Pour comprendre l'autre camp",url:"https://www.amazon.fr/dp/2070415147?tag=VOTRE_TAG"},
+    {emoji:"📗",title:"La Distinction",author:"P. Bourdieu",tag:"Sociologie des classes",url:"https://www.amazon.fr/dp/2707302759?tag=VOTRE_TAG"},
+    {emoji:"📘",title:"Femmes, race et classe",author:"A. Davis",tag:"Fondamental",url:"https://www.amazon.fr/dp/2355220301?tag=VOTRE_TAG"},
+  ],
+  1:[
+    {emoji:"📙",title:"Le Capital au XXIe siècle",author:"T. Piketty",tag:"Inégalités rigoureuses",url:"https://www.amazon.fr/dp/2021300552?tag=VOTRE_TAG"},
+    {emoji:"📘",title:"Démocratie : histoire d'une idéologie",author:"L. Dumont",tag:"Histoire politique",url:"https://www.amazon.fr/dp/2070735346?tag=VOTRE_TAG"},
+    {emoji:"📗",title:"La Richesse des nations",author:"A. Smith",tag:"Classique libéral",url:"https://www.amazon.fr/dp/2070416488?tag=VOTRE_TAG"},
+  ],
+  2:[
+    {emoji:"📘",title:"The Wealth of Nations",author:"A. Smith",tag:"Le libéralisme fondateur",url:"https://www.amazon.fr/dp/2070416488?tag=VOTRE_TAG"},
+    {emoji:"📙",title:"Pour comprendre Hayek",author:"A. Leroux",tag:"Libéralisme sérieux",url:"https://www.amazon.fr/dp/2213636079?tag=VOTRE_TAG"},
+    {emoji:"📕",title:"La France qui tombe",author:"N. Baverez",tag:"Déclinisme économique",url:"https://www.amazon.fr/dp/2259197086?tag=VOTRE_TAG"},
+  ],
+  3:[
+    {emoji:"📕",title:"The Road to Serfdom",author:"F. Hayek",tag:"Votre bible",url:"https://www.amazon.fr/dp/2252039876?tag=VOTRE_TAG"},
+    {emoji:"📙",title:"Le Suicide français",author:"É. Zemmour",tag:"Votre bréviaire",url:"https://www.amazon.fr/dp/2259222773?tag=VOTRE_TAG"},
+    {emoji:"📘",title:"Libre !",author:"G. Charbonneau",tag:"Conservatisme libéral",url:"https://www.amazon.fr/dp/B084STFH8J?tag=VOTRE_TAG"},
+  ]
+};
+
+const results = [
+  {min:0,max:0.25,emoji:"🙋",title:"Pas droitard du tout",
+   desc:"Vous avez des positions clairement de gauche. Vous défendez les services publics, l'égalité et le droit du travail. Franchement, vous vous êtes trompé de quiz.",booksKey:0},
+  {min:0.25,max:0.5,emoji:"🤵",title:"Droite modérée — le libéral raisonnable",
+   desc:"Vous croyez au marché mais pas à n'importe quel prix. Vous défendez la rigueur budgétaire sans sacrifier l'État-providence. Vous vous dites souvent 'de centre-droit'. Vos amis de gauche vous tolèrent.",booksKey:1},
+  {min:0.5,max:0.75,emoji:"💼",title:"Droitard confirmé — le libéral-conservateur",
+   desc:"Vous aimez l'ordre, la méritocratie, la baisse des impôts et vous pensez sincèrement que trop d'État tue l'État. Vous avez un PEA bien rempli et vous êtes partisan de la règle d'or budgétaire.",booksKey:2},
+  {min:0.75,max:1.01,emoji:"🎩",title:"Sale droitard certifié·e",
+   desc:"Félicitations ou presque. Vous pensez que le SMIC freine l'emploi, que les chômeurs devraient traverser la rue et que Thatcher n'avait pas complètement tort. La gauche vous cite en exemple de ce qu'il faut combattre.",booksKey:3},
+];
+
+// ════════════════════════
+// UTILITAIRES
+// ════════════════════════
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function pick(arr,n){return shuffle(arr).slice(0,n);}
+
+// ════════════════════════
+// ÉTAT
+// ════════════════════════
+let session=[], answers=[], current=0;
+
+function initSession(){
+  const drawn=pick(BANK,NB_QUESTIONS);
+  session=drawn.map(q=>({...q,options:shuffle(q.options)}));
+  answers=new Array(NB_QUESTIONS).fill(null);
+  current=0;
+}
+
+// ════════════════════════
+// RENDU
+// ════════════════════════
+function render(){
+  const q=session[current];
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-counter').textContent=`Question ${current+1} / ${NB_QUESTIONS}`;
+  document.getElementById('progress').style.width=`${(current/NB_QUESTIONS)*100}%`;
+  const optDiv=document.getElementById('options');
+  optDiv.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='option'+(answers[current]===i?' selected':'');
+    btn.innerHTML=`<span class="option-dot"></span><span>${opt.text}</span>`;
+    btn.onclick=()=>{answers[current]=i;render();if(answers[current]!==null&&current<NB_QUESTIONS-1){setTimeout(()=>{nextQ();},220);}else if(answers[current]!==null&&current===NB_QUESTIONS-1){setTimeout(()=>{showResult();},220);}};
+    optDiv.appendChild(btn);
+  });
+  const nx=document.getElementById('btn-next');
+  nx.style.display='none'; // masqué, auto-avance
+  nx.textContent=current===NB_QUESTIONS-1?'Voir mon résultat 🎯':'Suivant →';
+}
+
+// ═══════════════════════════════════════════════════
+// COLORATION PROGRESSIVE DU HERO — Bleu drapeau français
+// Déclenché par nextQ() — progression q1→q10
+// ═══════════════════════════════════════════════════
+function updateHeroColor(){
+  // Progression basée sur le nombre de questions validées (0 à NB_QUESTIONS)
+  const questionsAnswered = current; // on appelle APRÈS current++
+  if(questionsAnswered === 0){
+    document.getElementById('hero').style.background = '';
+    document.getElementById('hero').style.borderColor = '';
+    return;
+  }
+  // Score cumulé sur les questions déjà passées
+  const pts    = answers.slice(0, questionsAnswered).reduce((s,a,i) => s + (a !== null ? session[i].options[a].pts : 0), 0);
+  const maxPts = questionsAnswered * 3;
+  const scoreRatio    = pts / maxPts;               // 0=neutre, 1=extrême
+  const progressRatio = questionsAnswered / NB_QUESTIONS; // 0→1 au fil des questions
+  // Alpha : croît avec la progression ET le score
+  // Démarre quasi invisible, atteint 0.55 max uniquement si score=1 à q10
+  const alpha = progressRatio * scoreRatio * 0.45;
+  const hero = document.getElementById('hero');
+  hero.style.background  = `rgba(0, 35, 149, ${alpha})`;
+  hero.style.borderColor = `rgba(0, 35, 149, ${Math.min(alpha * 2.5, 0.55)})`;
+}
+
+
+function nextQ(){
+  if(answers[current]===null)return;
+  if(current===NB_QUESTIONS-1){showResult();return;}
+  current++;
+  updateHeroColor();
+  render();
+}
+function prevQ(){if(current===0)return;current--;render();}
+
+// ════════════════════════
+// RÉSULTAT
+// ════════════════════════
+function showResult(){
+  const total=answers.reduce((s,a,i)=>s+(a!==null?session[i].options[a].pts:0),0);
+  const maxPts=NB_QUESTIONS*3;
+  const ratio=total/maxPts;
+  const pct=Math.round(ratio*100);
+  const res=results.find(r=>ratio>=r.min&&ratio<r.max)||results[results.length-1];
+
+  const catMap={};
+  session.forEach((q,i)=>{
+    if(!catMap[q.cat])catMap[q.cat]={pts:0,max:0};
+    catMap[q.cat].max+=3;
+    if(answers[i]!==null)catMap[q.cat].pts+=q.options[answers[i]].pts;
+  });
+  const breakdown=Object.entries(catMap).map(([label,{pts,max}])=>{
+    const dots='●'.repeat(pts)+'○'.repeat(max-pts);
+    return `<div class="breakdown-row"><span class="bd-label">${label}</span><span class="bd-val">${dots} ${pts}/${max}</span></div>`;
+  }).join('');
+
+  const books=booksPerProfile[res.booksKey]||[];
+  const booksHtml=books.map(b=>`
+    <a class="book-card" href="${b.url}" target="_blank" rel="noopener sponsored">
+      <div class="book-cover">${b.emoji}</div>
+      <div class="book-title">${b.title}</div>
+      <div class="book-author">${b.author}</div>
+      <span class="book-tag">${b.tag}</span>
+    </a>`).join('');
+
+  document.getElementById('quiz-view').style.display='none';
+  const rv=document.getElementById('result-view');
+  rv.style.display='block';
+  rv.innerHTML=`
+    <div class="result-card">
+      <span class="result-emoji">${res.emoji}</span>
+      <div class="result-title">${res.title}</div>
+      <div class="score-label">Score : ${total} / ${maxPts} pts — ${pct}% de droitardise</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill" id="sfill" style="width:0%"></div></div>
+      <p class="result-desc">${res.desc}</p>
+      <div class="breakdown">${breakdown}</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:0.5rem;">
+        <button class="btn" onclick="restart()">↺ Nouveau tirage</button>
+        <a class="btn" href="gauchiste.html">Tester le quiz gauwchiste →</a>
+      </div>
+    </div>
+    <div class="books-section">
+      <div class="books-title">📚 Lectures recommandées pour votre profil</div>
+      <div class="books-grid">${booksHtml}</div>
+      <p style="font-size:11px;color:var(--text3);text-align:center;margin-top:8px;">Liens affiliés Amazon — achat sans surcoût pour vous.</p>
+    </div>`;
+  setTimeout(()=>{const f=document.getElementById('sfill');if(f)f.style.width=pct+'%';},120);
+}
+
+function restart(){
+  document.getElementById('result-view').style.display='none';
+  document.getElementById('quiz-view').style.display='block';
+  initSession();render();
+}
+
+initSession();render();
+</script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Suis-je une sale bite molle centriste ? | Le test qui fait mal</title>
+  <meta name="description" content="10 questions tirées au sort pour savoir si vous êtes modéré par conviction, tiède par nature, ou juste incapable de choisir un camp."/>
+  <meta property="og:title" content="Suis-je une sale bite molle centriste ?"/>
+  <meta property="og:description" content="Le diagnostic le plus douloureux. Questions aléatoires, 4 profils, aucune pitié pour les hésitants."/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFhMWExOCIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8dGV4dCB4PSIzMiIgeT0iNDYiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQ0IiBmb250LXdlaWdodD0iNzAwIgogICAgICAgIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxYTFhMTgiPj88L3RleHQ+Cjwvc3ZnPg=="/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#fafaf8;--bg2:#f2f1ee;--bg3:#e8e7e2;--text:#1a1a18;--text2:#5a5a54;--text3:#9a9990;--border:rgba(0,0,0,0.1);--border2:rgba(0,0,0,0.18);--radius-md:8px;--radius-lg:14px;}
+    @media(prefers-color-scheme:dark){:root{--bg:#18181a;--bg2:#222224;--bg3:#2c2c2f;--text:#f0f0ec;--text2:#a0a09a;--text3:#606058;--border:rgba(255,255,255,0.09);--border2:rgba(255,255,255,0.16);}}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+    .page{max-width:680px;margin:0 auto;padding:2rem 1.25rem 4rem;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text3);text-decoration:none;margin-bottom:1.5rem;transition:color 0.15s;}
+    .back-link:hover{color:var(--text2);}
+    .hero{text-align:center;padding:2.5rem 1.5rem 2rem;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-lg);margin-bottom:1.5rem;position:relative;overflow:hidden;transition:background 0.6s ease,border-color 0.6s ease;}
+    .hero::after{content:'🤝';position:absolute;font-size:120px;right:-20px;top:-15px;opacity:0.07;transform:rotate(-5deg);pointer-events:none;}
+    .hero-badge{display:inline-block;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--text2);border:0.5px solid var(--border2);padding:4px 14px;border-radius:99px;margin-bottom:1rem;}
+    .hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(20px,5vw,30px);line-height:1.2;margin-bottom:0.75rem;}
+    .hero h1 em{font-style:italic;color:var(--text2);}
+    .hero p{font-size:14px;color:var(--text2);max-width:440px;margin:0 auto;}
+    .ad-slot{width:100%;min-height:90px;background:var(--bg2);border:0.5px dashed var(--border2);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;margin:1.25rem 0;overflow:hidden;}
+    .progress-bar{height:3px;background:var(--bg3);border-radius:99px;overflow:hidden;margin-bottom:1rem;}
+    .progress-fill{height:100%;background:var(--text);border-radius:99px;transition:width 0.4s ease;}
+    .q-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text3);margin-bottom:0.5rem;}
+    .question-card{background:var(--bg);border:0.5px solid var(--border2);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1rem;}
+    .question-text{font-size:16px;font-weight:500;line-height:1.6;margin-bottom:1.25rem;}
+    .options{display:flex;flex-direction:column;gap:8px;}
+    .option{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border:0.5px solid var(--border);border-radius:var(--radius-md);cursor:pointer;font-size:14px;line-height:1.45;background:transparent;color:var(--text);text-align:left;width:100%;transition:border-color 0.15s,background 0.15s;font-family:inherit;}
+    .option:hover{border-color:var(--border2);background:var(--bg2);}
+    .option.selected{border-color:var(--text);background:var(--bg2);}
+    .option-dot{width:16px;height:16px;min-width:16px;border-radius:50%;border:0.5px solid var(--border2);display:flex;align-items:center;justify-content:center;margin-top:2px;transition:background 0.15s;}
+    .option.selected .option-dot{background:var(--text);border-color:var(--text);}
+    .option.selected .option-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--bg);}
+    .nav-row{display:flex;justify-content:flex-end;gap:12px;margin-top:0.75rem;}
+    .btn{padding:10px 22px;border-radius:var(--radius-md);font-size:14px;font-weight:500;cursor:pointer;border:0.5px solid var(--border2);background:transparent;color:var(--text);transition:background 0.15s,opacity 0.15s;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;}
+    .btn:hover{background:var(--bg2);}
+    .btn:disabled{opacity:0.3;cursor:default;pointer-events:none;}
+    .btn-primary{background:var(--text);color:var(--bg);border-color:var(--text);}
+    .btn-primary:hover{opacity:0.82;background:var(--text);}
+    .result-card{border:0.5px solid var(--border2);border-radius:var(--radius-lg);padding:2rem 1.5rem;background:var(--bg);text-align:center;}
+    .result-emoji{font-size:56px;display:block;margin-bottom:1rem;line-height:1;}
+    .result-title{font-family:'Playfair Display',Georgia,serif;font-size:24px;line-height:1.3;margin-bottom:0.5rem;}
+    .score-label{font-size:13px;color:var(--text2);font-weight:500;margin-bottom:0.75rem;}
+    .score-bar-wrap{height:8px;background:var(--bg3);border-radius:99px;overflow:hidden;margin:0.5rem 0 1.5rem;}
+    .score-bar-fill{height:100%;background:var(--text);border-radius:99px;transition:width 1s cubic-bezier(.4,0,.2,1);}
+    .result-desc{font-size:15px;color:var(--text2);line-height:1.75;max-width:500px;margin:0 auto 1.75rem;text-align:left;}
+    .breakdown{display:flex;flex-direction:column;gap:6px;margin:0 0 1.5rem;text-align:left;}
+    .breakdown-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:7px 12px;background:var(--bg2);border-radius:var(--radius-md);}
+    .bd-label{color:var(--text2);}
+    .bd-val{font-weight:500;letter-spacing:0.05em;}
+    .don-section{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin-top:1.5rem;text-align:center;}
+    .don-section h3{font-size:16px;font-weight:500;margin-bottom:0.4rem;}
+    .don-section p{font-size:13px;color:var(--text2);margin-bottom:1.25rem;}
+    .don-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+    .btn-kofi{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:var(--radius-md);font-size:14px;font-weight:500;text-decoration:none;background:#29abe0;color:#fff;transition:opacity 0.15s;}
+    .btn-kofi:hover{opacity:0.85;}
+    .btn-tipeee{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:var(--radius-md);font-size:14px;font-weight:500;text-decoration:none;background:#f97316;color:#fff;transition:opacity 0.15s;}
+    .btn-tipeee:hover{opacity:0.85;}
+    .books-section{margin-top:1.5rem;}
+    .books-title{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:0.09em;color:var(--text3);margin-bottom:0.75rem;text-align:center;}
+    .books-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;}
+    .book-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-md);padding:12px;text-decoration:none;color:var(--text);transition:border-color 0.15s,background 0.15s;display:flex;flex-direction:column;gap:4px;}
+    .book-card:hover{border-color:var(--border2);background:var(--bg3);}
+    .book-cover{font-size:28px;margin-bottom:4px;line-height:1;}
+    .book-title{font-size:13px;font-weight:500;line-height:1.35;}
+    .book-author{font-size:11px;color:var(--text3);}
+    .book-tag{font-size:10px;color:var(--text3);border:0.5px solid var(--border);display:inline-block;padding:2px 7px;border-radius:99px;margin-top:4px;width:fit-content;}
+    .float-don{position:fixed;bottom:24px;right:20px;z-index:999;display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
+    .float-don a{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:500;text-decoration:none;color:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.18);transition:opacity 0.15s,transform 0.15s;}
+    .float-don a:hover{opacity:0.88;transform:translateY(-1px);}
+    .float-don .fk{background:#29abe0;}
+    .float-don .ft{background:#f97316;}
+    footer{text-align:center;margin-top:3rem;padding-top:1.5rem;border-top:0.5px solid var(--border);font-size:12px;color:var(--text3);}
+    footer a{color:var(--text3);}
+    @media(max-width:480px){.don-btns{flex-direction:column;align-items:center;}.float-don{bottom:16px;right:12px;}}
+  </style>
+</head>
+<body>
+<div class="float-don">
+  <a class="fk" href="https://ko-fi.com/Bienfaiteur" target="_blank" rel="noopener">☕ Café</a>
+  <a class="ft" href="https://fr.tipeee.com/user/shak-3" target="_blank" rel="noopener">💛 Tip</a>
+</div>
+<div class="page">
+  <a class="back-link" href="index.html">← Retour à l'accueil</a>
+  <div class="hero" id="hero">
+    <div class="hero-badge">Test de positionnement politique</div>
+    <h1>Suis-je une <em>sale bite molle centriste</em> ?</h1>
+    <p>10 questions tirées au sort. Diagnostic implacable.</p>
+  </div>
+  <div id="quiz-view">
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <div class="q-meta"><span id="q-counter">Question 1 / 10</span></div>
+    <div class="question-card">
+      <div class="question-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-primary" id="btn-next" onclick="nextQ()" disabled>Suivant →</button>
+    </div>
+  </div>
+  <div id="result-view" style="display:none;"></div>
+  <footer>
+    <p>Un quiz fait pour rigoler — mais quand même, réfléchissez-y.</p>
+    <p style="margin-top:6px;">Soutenir : <a href="https://ko-fi.com/Bienfaiteur" target="_blank">Ko-fi</a> · <a href="https://fr.tipeee.com/user/shak-3" target="_blank">Tipeee</a> · <a href="index.html">Autres quiz</a></p>
+  </footer>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// BANQUE DE QUESTIONS — SALE BITE MOLLE CENTRISTE
+// pts: 0 = tranché / 3 = centriste mollasson assumé
+// Logique inversée : 0 = vous avez une opinion ferme (pas centriste)
+//                   3 = vous êtes d'accord avec tout le monde, contre rien
+// ═══════════════════════════════════════════════════════
+const BANK = [
+
+  // ── IDENTITÉ & POSITIONNEMENT ──────────────────────
+  { cat:"Identité", q:"On vous demande si vous êtes de gauche ou de droite. Vous répondez…",
+    options:[
+      {text:"'Gauche.' Court, clair, assumé.",pts:0},
+      {text:"'Droite, mais pas n'importe laquelle.' Avec un regard fier.",pts:1},
+      {text:"'Ça dépend des sujets.' Avec un sourire qui se veut mystérieux.",pts:2},
+      {text:"'Je suis ni de gauche ni de droite.' En attendant que quelqu'un vous demande de préciser pour ne jamais le faire.",pts:3},
+    ]},
+
+  { cat:"Identité", q:"Vous décrivez votre positionnement politique à un inconnu. Vous dites…",
+    options:[
+      {text:"'Socialiste.' Ou 'libéral-conservateur.' Quelque chose qui veut dire quelque chose.",pts:0},
+      {text:"'Pragmatique.' Ce qui ne veut rien dire mais sonne sérieux.",pts:2},
+      {text:"'Je suis dans la nuance.' Avec le ton de quelqu'un qui vient d'inventer la nuance.",pts:3},
+      {text:"'Plutôt progressiste sur le fond, mais attentif aux équilibres.' Vous n'avez rien dit pendant 30 secondes.",pts:2},
+    ]},
+
+  { cat:"Identité", q:"Sur votre profil de dating, vous mettez votre positionnement politique comme…",
+    options:[
+      {text:"Clairement affiché. Ça filtre les incompatibles.",pts:0},
+      {text:"'Modéré·e' — à peu près aussi informatif que 'humain·e'.",pts:3},
+      {text:"Vous ne le mettez pas. La politique c'est personnel.",pts:2},
+      {text:"'Indépendant·e.' Pour que tout le monde puisse se projeter.",pts:3},
+    ]},
+
+  { cat:"Identité", q:"Quelqu'un vous dit que vous manquez de convictions. Vous…",
+    options:[
+      {text:"Répondez que vous en avez, et les énoncez une par une.",pts:0},
+      {text:"Expliquez que la complexité ne se réduit pas à des slogans. Ce qui est votre seule conviction.",pts:3},
+      {text:"Dites qu'avoir des convictions c'est se fermer aux arguments. Vous venez de vous contredire.",pts:3},
+      {text:"Admettez intérieurement qu'il n'a peut-être pas tort mais dites 'je réfléchis encore'.",pts:2},
+    ]},
+
+  // ── COMPORTEMENT EN DÉBAT ──────────────────────
+  { cat:"Débat", q:"Un débat politique tourne au vinaigre lors d'un dîner. Vous…",
+    options:[
+      {text:"Défendez votre position. C'est un dîner, pas une thérapie de groupe.",pts:0},
+      {text:"Désamorcez avec une blague. Vous êtes le clown du consensus.",pts:2},
+      {text:"Dites 'les deux côtés ont des arguments valables' pour que tout le monde soit mécontent.",pts:3},
+      {text:"Allez aux toilettes et priez pour que ça soit terminé à votre retour.",pts:3},
+    ]},
+
+  { cat:"Débat", q:"Un ami vous envoie un article très militant à charge. Vous répondez…",
+    options:[
+      {text:"'Je suis d'accord' ou 'Je ne suis pas d'accord', selon votre avis.",pts:0},
+      {text:"'Intéressant, mais il faudrait entendre l'autre son de cloche.' Sur quoi vous n'envoyez rien.",pts:3},
+      {text:"Vous cherchez l'article du camp adverse pour 'équilibrer'. Et vous envoyez les deux.",pts:2},
+      {text:"Un emoji pensif. Longue vie à l'emoji pensif.",pts:3},
+    ]},
+
+  { cat:"Débat", q:"On vous accuse d'être 'apolitique'. Vous répondez…",
+    options:[
+      {text:"'Je ne suis pas apolitique, je suis [votre position].' Direct.",pts:0},
+      {text:"'Ne pas prendre parti, c'est aussi un choix politique.' En espérant que ça clôt le débat.",pts:2},
+      {text:"'Je m'intéresse à la politique, juste pas de façon partisane.' Avec une fierté inexplicable.",pts:3},
+      {text:"'Je vote.' Comme si voter suffisait à prouver qu'on existe politiquement.",pts:3},
+    ]},
+
+  { cat:"Débat", q:"Votre phrase réflexe face à un sujet politique difficile ?",
+    options:[
+      {text:"'Voilà ce que je pense et pourquoi.'",pts:0},
+      {text:"'C'est plus complexe que ça.' — Suivi de rien de plus complexe.",pts:3},
+      {text:"'Je dois encore me documenter sur la question.' Depuis 8 ans.",pts:3},
+      {text:"'On peut voir les choses de plusieurs façons.' Laquelle, Dieu seul sait.",pts:3},
+    ]},
+
+  { cat:"Débat", q:"On vous provoque politiquement en soirée. Vous…",
+    options:[
+      {text:"Assumez votre position et l'argumentez sans vous énerver.",pts:0},
+      {text:"Essayez de ramener l'autre à la raison avec la douceur d'un médiateur de l'ONU.",pts:2},
+      {text:"Dites qu'on peut avoir des opinions différentes et rester amis. C'est vrai et totalement hors sujet.",pts:3},
+      {text:"Faites semblant d'avoir un SMS urgent.",pts:3},
+    ]},
+
+  // ── EN MÊME TEMPS ──────────────────────
+  { cat:"En même temps", q:"Votre rapport à l'expression 'en même temps' ?",
+    options:[
+      {text:"Vous l'utilisez quand c'est justifié, pas comme tic de langage.",pts:0},
+      {text:"Vous la trouvez trop associée à Macron pour l'utiliser sereinement.",pts:1},
+      {text:"Vous l'utilisez plusieurs fois par jour sans même vous en rendre compte.",pts:3},
+      {text:"Vous avez dit 'en même temps' en lisant cette question. En même temps, c'est votre droit.",pts:3},
+    ]},
+
+  { cat:"En même temps", q:"On vous demande si vous êtes pour ou contre la réforme des retraites. Vous répondez…",
+    options:[
+      {text:"Pour ou contre, clairement, avec des arguments.",pts:0},
+      {text:"'Ça dépend de la version.' Ce qui est exact mais aussi une façon de ne pas répondre.",pts:2},
+      {text:"'Il y a des aspects positifs et des aspects négatifs.' Merci pour cette contribution.",pts:3},
+      {text:"'Le vrai problème c'est le financement à long terme.' Vous n'avez pas répondu.",pts:2},
+    ]},
+
+  { cat:"En même temps", q:"Quelqu'un dit 'la vérité est toujours au milieu'. Vous…",
+    options:[
+      {text:"Corrigez : si une personne dit que la terre est plate, la vérité n'est pas à mi-chemin.",pts:0},
+      {text:"Nuancez poliment. Parfois oui, parfois non.",pts:1},
+      {text:"Acquiescez. C'est votre philosophie de vie et votre sentence préférée.",pts:3},
+      {text:"Dites 'c'est une bonne façon de voir les choses' sans l'approuver ni le contredire. Bravo.",pts:3},
+    ]},
+
+  // ── MÉDIAS & OPINIONS ──────────────────────
+  { cat:"Médias", q:"Vous avez CNews d'un côté, Médiapart de l'autre. Vous…",
+    options:[
+      {text:"Choisissez celui qui correspond à vos convictions sans vous en excuser.",pts:0},
+      {text:"Lisez les deux 'pour avoir tous les points de vue'. Vous finissez épuisé et sans opinion.",pts:3},
+      {text:"Lisez Le Monde. La position du centre nerveux du centrisme français.",pts:2},
+      {text:"Évitez les deux parce que 'les médias, c'est partisan'. Vous lisez… quoi au juste ?",pts:2},
+    ]},
+
+  { cat:"Médias", q:"On vous demande votre avis sur un éditorialiste controversé. Vous…",
+    options:[
+      {text:"Donnez votre avis sans vous défiler.",pts:0},
+      {text:"Dites 'il a des bons et des mauvais papiers'. Ce que vous pouvez dire de n'importe qui.",pts:3},
+      {text:"Demandez 'dans quel sens il est controversé ?' pour calibrer votre réponse.",pts:2},
+      {text:"Dites 'je ne le suis pas assez pour juger'. Depuis 15 ans qu'il est partout.",pts:3},
+    ]},
+
+  // ── ÉCONOMIE ──────────────────────────────
+  { cat:"Économie", q:"On vous demande si le marché ou l'État doit piloter l'économie.",
+    options:[
+      {text:"L'État, clairement. Ou le marché, clairement. Avec une vraie justification.",pts:0},
+      {text:"'Un mix des deux.' Ce que veulent dire 100% des gens qui ne veulent pas répondre.",pts:3},
+      {text:"'Ça dépend du secteur.' Ce qui est vrai et permet de ne jamais conclure.",pts:2},
+      {text:"'Les deux ont des vertus et des limites.' Vous venez de ne rien dire en 10 mots.",pts:3},
+    ]},
+
+  { cat:"Économie", q:"Votre position sur la hausse du SMIC ?",
+    options:[
+      {text:"Pour, avec des arguments. Ou contre, avec des arguments.",pts:0},
+      {text:"'Il faut regarder les effets empiriques.' Pour repousser la réponse à plus tard.",pts:2},
+      {text:"'C'est une bonne intention mais il faut faire attention aux effets de bord.' Le mantra du centriste.",pts:3},
+      {text:"'Je ne suis pas économiste.' Effectivement, personne ne vous a demandé un modèle d'équilibre général.",pts:3},
+    ]},
+
+  // ── SONDAGE INTÉRIEUR ──────────────────────
+  { cat:"Sondage", q:"Dans l'isoloir, au dernier moment, vous…",
+    options:[
+      {text:"Votez pour ce que vous avez décidé il y a longtemps.",pts:0},
+      {text:"Votez pour 'le moins pire'. Votre philosophie électorale depuis toujours.",pts:2},
+      {text:"Hésitez encore entre deux bulletins et choisissez au feeling.",pts:3},
+      {text:"Votez blanc. 'Pour exprimer un mécontentement.' Qui ne change rien, mais vous vous sentez pur.",pts:3},
+    ]},
+
+  { cat:"Sondage", q:"Quelqu'un vous demande pour qui voter. Vous…",
+    options:[
+      {text:"Lui dites votre avis sans le lui imposer.",pts:0},
+      {text:"Lui présentez 'les différentes options' comme un vendeur de chez Boulanger.",pts:3},
+      {text:"Dites que c'est personnel et que vous ne voulez pas l'influencer. Il n'a pas demandé votre autorisation.",pts:2},
+      {text:"Lui envoyez un comparateur de programmes. Il voulait juste un avis.",pts:2},
+    ]},
+
+  { cat:"Sondage", q:"Votre réaction après les élections, quel que soit le résultat ?",
+    options:[
+      {text:"Satisfaction ou déception franche selon si votre camp a gagné.",pts:0},
+      {text:"'En tout cas, il faudra trouver des compromis.' Vous êtes inconsolable dans les deux cas.",pts:3},
+      {text:"'Le vrai enjeu maintenant c'est la gouvernance.' Pour ne pas avoir à dire si vous êtes content.",pts:3},
+      {text:"Relief ou déception modérés. Vous n'aviez de toute façon pas vraiment de cheval dans la course.",pts:2},
+    ]},
+
+  // ── BONUS CRUELS ──────────────────────────
+  { cat:"Bonus", q:"On vous dit que vous êtes 'équilibré·e'. Vous ressentez…",
+    options:[
+      {text:"Rien — parce que personne ne vous dit ça.",pts:0},
+      {text:"Un léger malaise. C'est souvent une façon polie de dire 'tu n'as pas d'opinion'.",pts:1},
+      {text:"De la fierté. C'est le plus beau compliment qu'on puisse vous faire.",pts:3},
+      {text:"De la satisfaction tempérée par l'humilité. Vous venez encore de faire du centrisme.",pts:3},
+    ]},
+
+  { cat:"Bonus", q:"On vous présente un candidat qui 'rassemble au-delà des clivages'. Vous…",
+    options:[
+      {text:"Regardez son programme. 'Rassembler' n'est pas une politique.",pts:0},
+      {text:"Êtes immédiatement méfiant. Dépasser les clivages c'est souvent les nier.",pts:1},
+      {text:"Êtes intéressé. Enfin quelqu'un de raisonnable.",pts:3},
+      {text:"Votez pour lui. Il vous ressemble.",pts:3},
+    ]},
+
+  { cat:"Bonus", q:"Un parti politique vous plaît à 60%. Vous…",
+    options:[
+      {text:"Votez pour lui. 60% c'est déjà beaucoup en politique.",pts:0},
+      {text:"Cherchez le parti à 61%.",pts:1},
+      {text:"N'arrivez pas à vous décider entre lui et ses opposants directs. Ces 40% vous hantent.",pts:3},
+      {text:"Votez pour lui tout en précisant bien que vous n'êtes pas d'accord avec tout. Pour votre tranquillité.",pts:2},
+    ]},
+
+  { cat:"Bonus", q:"On vous demande ce que vous détestez en politique. Vous répondez…",
+    options:[
+      {text:"Quelque chose de précis. Les oligarchies. L'assistanat. Le wokisme. Quelque chose.",pts:0},
+      {text:"'La démagogie.' Ce mot fourre-tout qui permet de critiquer tout le monde sans nommer personne.",pts:2},
+      {text:"'Les extrêmes.' Les deux, forcément, de façon rigoureusement symétrique.",pts:3},
+      {text:"'Les gens qui ne veulent pas dialoguer.' Ce qui inclut quiconque a une conviction ferme.",pts:3},
+    ]},
+
+];
+
+// ═══════════════════
+// CONFIG & PROFILS
+// ═══════════════════
+const NB_QUESTIONS = 10;
+
+const booksPerProfile = {
+  0:[
+    {emoji:"📕",title:"La Distinction",author:"P. Bourdieu",tag:"Vous avez des convictions",url:"https://www.amazon.fr/dp/2707302759?tag=VOTRE_TAG"},
+    {emoji:"📗",title:"Théorie de la justice",author:"J. Rawls",tag:"Pour affûter vos positions",url:"https://www.amazon.fr/dp/2020238276?tag=VOTRE_TAG"},
+    {emoji:"📘",title:"L'Art de la guerre politique",author:"S. Alinsky",tag:"Organiser, pas hésiter",url:"https://www.amazon.fr/dp/2370730315?tag=VOTRE_TAG"},
+  ],
+  1:[
+    {emoji:"📙",title:"Le Capital au XXIe siècle",author:"T. Piketty",tag:"Données, pas idéologie",url:"https://www.amazon.fr/dp/2021300552?tag=VOTRE_TAG"},
+    {emoji:"📘",title:"De la démocratie en Amérique",author:"A. de Tocqueville",tag:"Classique intemporel",url:"https://www.amazon.fr/dp/2070415171?tag=VOTRE_TAG"},
+    {emoji:"📗",title:"La Troisième voie",author:"A. Giddens",tag:"Social-démocratie rénovée",url:"https://www.amazon.fr/dp/2020370905?tag=VOTRE_TAG"},
+  ],
+  2:[
+    {emoji:"📘",title:"Éloge du compromis",author:"C. Mouffe",tag:"Ironie assumée",url:"https://www.amazon.fr/dp/2251445420?tag=VOTRE_TAG"},
+    {emoji:"📙",title:"Getting to Yes",author:"R. Fisher",tag:"L'art de négocier",url:"https://www.amazon.fr/dp/0143118757?tag=VOTRE_TAG"},
+    {emoji:"📕",title:"La Politique du possible",author:"M. Rocard",tag:"Réformisme à la française",url:"https://www.amazon.fr/dp/2020363429?tag=VOTRE_TAG"},
+  ],
+  3:[
+    {emoji:"🫥",title:"Ni gauche ni droite",author:"Z. Sternhell",tag:"Vous adorez ce titre",url:"https://www.amazon.fr/dp/2020059789?tag=VOTRE_TAG"},
+    {emoji:"📘",title:"Dépasser les clivages",author:"Divers",tag:"Votre utopie",url:"https://www.amazon.fr/dp/2213636079?tag=VOTRE_TAG"},
+    {emoji:"📙",title:"Le Moment politique",author:"P. Rosanvallon",tag:"Pour complexifier encore",url:"https://www.amazon.fr/dp/2021036197?tag=VOTRE_TAG"},
+  ]
+};
+
+const results = [
+  {min:0, max:0.25, emoji:"🔥",
+   title:"Pas centriste du tout — vous avez un camp",
+   desc:"Vous avez des convictions fermes et vous les défendez. Vous êtes probablement à droite ou à gauche sans complexe. Vous avez fait le mauvais quiz — essayez les deux autres, vous vous y retrouverez mieux.",
+   booksKey:0},
+  {min:0.25, max:0.5, emoji:"🧭",
+   title:"Légèrement centriste — le pragmatique",
+   desc:"Vous avez des positions claires mais vous savez qu'il faut gouverner avec la réalité. Vous êtes capable de changer d'avis face aux faits. Pas une bite molle — plutôt une colonne vertébrale souple. C'est différent.",
+   booksKey:1},
+  {min:0.5, max:0.75, emoji:"🤝",
+   title:"Centriste assumé — le chercheur de consensus",
+   desc:"Vous croyez sincèrement que la vérité est au milieu et que le dialogue résout tout. Vos amis de gauche vous trouvent tiède. Vos amis de droite vous trouvent naïf. Tout le monde vous aime quand même parce que vous êtes sympa en soirée.",
+   booksKey:2},
+  {min:0.75, max:1.01, emoji:"🫥",
+   title:"Sale bite molle centriste certifié·e",
+   desc:"Félicitations pour votre absence de félicitations. Vous êtes d'accord avec tout le monde et contre personne. Vous dites 'en même temps' plusieurs fois par jour. Vous avez voté pour quelqu'un de 'raisonnable' toute votre vie. La politique vous rend anxieux. C'est votre droit absolu.",
+   booksKey:3},
+];
+
+// ═══════════════════
+// UTILITAIRES
+// ═══════════════════
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function pick(arr,n){return shuffle(arr).slice(0,n);}
+
+// ═══════════════════
+// ÉTAT
+// ═══════════════════
+let session=[], answers=[], current=0;
+
+function initSession(){
+  const drawn=pick(BANK,NB_QUESTIONS);
+  session=drawn.map(q=>({...q,options:shuffle(q.options)}));
+  answers=new Array(NB_QUESTIONS).fill(null);
+  current=0;
+}
+
+// ═══════════════════
+// RENDU
+// ═══════════════════
+function render(){
+  const q=session[current];
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-counter').textContent=`Question ${current+1} / ${NB_QUESTIONS}`;
+  document.getElementById('progress').style.width=`${(current/NB_QUESTIONS)*100}%`;
+  const optDiv=document.getElementById('options');
+  optDiv.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='option'+(answers[current]===i?' selected':'');
+    btn.innerHTML=`<span class="option-dot"></span><span>${opt.text}</span>`;
+    btn.onclick=()=>{answers[current]=i;render();if(answers[current]!==null&&current<NB_QUESTIONS-1){setTimeout(()=>{nextQ();},220);}else if(answers[current]!==null&&current===NB_QUESTIONS-1){setTimeout(()=>{showResult();},220);}};
+    optDiv.appendChild(btn);
+  });
+  const nx=document.getElementById('btn-next');
+  nx.style.display='none'; // masqué, auto-avance
+  nx.textContent=current===NB_QUESTIONS-1?'Voir mon résultat 🎯':'Suivant →';
+}
+
+// ═══════════════════════════════════════════════════
+// COLORATION PROGRESSIVE DU HERO — Gris
+// Déclenché par nextQ() — progression q1→q10
+// ═══════════════════════════════════════════════════
+function updateHeroColor(){
+  // Progression basée sur le nombre de questions validées (0 à NB_QUESTIONS)
+  const questionsAnswered = current; // on appelle APRÈS current++
+  if(questionsAnswered === 0){
+    document.getElementById('hero').style.background = '';
+    document.getElementById('hero').style.borderColor = '';
+    return;
+  }
+  // Score cumulé sur les questions déjà passées
+  const pts    = answers.slice(0, questionsAnswered).reduce((s,a,i) => s + (a !== null ? session[i].options[a].pts : 0), 0);
+  const maxPts = questionsAnswered * 3;
+  const scoreRatio    = pts / maxPts;               // 0=neutre, 1=extrême
+  const progressRatio = questionsAnswered / NB_QUESTIONS; // 0→1 au fil des questions
+  // Alpha : croît avec la progression ET le score
+  // Démarre quasi invisible, atteint 0.55 max uniquement si score=1 à q10
+  const alpha = progressRatio * scoreRatio * 0.45;
+  const hero = document.getElementById('hero');
+  hero.style.background  = `rgba(255, 255, 255, ${alpha})`;
+  hero.style.borderColor = `rgba(255, 255, 255, ${Math.min(alpha * 2.5, 0.55)})`;
+}
+
+
+function nextQ(){
+  if(answers[current]===null)return;
+  if(current===NB_QUESTIONS-1){showResult();return;}
+  current++;
+  updateHeroColor();
+  render();
+}
+function prevQ(){if(current===0)return;current--;render();}
+
+// ═══════════════════
+// RÉSULTAT
+// ═══════════════════
+function showResult(){
+  const total=answers.reduce((s,a,i)=>s+(a!==null?session[i].options[a].pts:0),0);
+  const maxPts=NB_QUESTIONS*3;
+  const ratio=total/maxPts;
+  const pct=Math.round(ratio*100);
+  const res=results.find(r=>ratio>=r.min&&ratio<r.max)||results[results.length-1];
+
+  const catMap={};
+  session.forEach((q,i)=>{
+    if(!catMap[q.cat])catMap[q.cat]={pts:0,max:0};
+    catMap[q.cat].max+=3;
+    if(answers[i]!==null)catMap[q.cat].pts+=q.options[answers[i]].pts;
+  });
+  const breakdown=Object.entries(catMap).map(([label,{pts,max}])=>{
+    const dots='●'.repeat(pts)+'○'.repeat(max-pts);
+    return `<div class="breakdown-row"><span class="bd-label">${label}</span><span class="bd-val">${dots} ${pts}/${max}</span></div>`;
+  }).join('');
+
+  const books=booksPerProfile[res.booksKey]||[];
+  const booksHtml=books.map(b=>`
+    <a class="book-card" href="${b.url}" target="_blank" rel="noopener sponsored">
+      <div class="book-cover">${b.emoji}</div>
+      <div class="book-title">${b.title}</div>
+      <div class="book-author">${b.author}</div>
+      <span class="book-tag">${b.tag}</span>
+    </a>`).join('');
+
+  document.getElementById('quiz-view').style.display='none';
+  const rv=document.getElementById('result-view');
+  rv.style.display='block';
+  rv.innerHTML=`
+    <div class="result-card">
+      <span class="result-emoji">${res.emoji}</span>
+      <div class="result-title">${res.title}</div>
+      <div class="score-label">Score : ${total} / ${maxPts} pts — ${pct}% de molitude centriste</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill" id="sfill" style="width:0%"></div></div>
+      <p class="result-desc">${res.desc}</p>
+      <div class="breakdown">${breakdown}</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:0.5rem;">
+        <button class="btn" onclick="restart()">↺ Nouveau tirage</button>
+        <a class="btn" href="gauchiste.html">Quiz gauwchiste →</a>
+        <a class="btn" href="droitard.html">Quiz droitardé →</a>
+      </div>
+    </div>
+    <div class="books-section">
+      <div class="books-title">📚 Lectures recommandées pour votre profil</div>
+      <div class="books-grid">${booksHtml}</div>
+      <p style="font-size:11px;color:var(--text3);text-align:center;margin-top:8px;">Liens affiliés Amazon — achat sans surcoût pour vous.</p>
+    </div>`;
+  setTimeout(()=>{const f=document.getElementById('sfill');if(f)f.style.width=pct+'%';},120);
+}
+
+function restart(){
+  document.getElementById('result-view').style.display='none';
+  document.getElementById('quiz-view').style.display='block';
+  initSession();render();
+}
+
+initSession();render();
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz Politique — Qui êtes-vous vraiment ?</title>
+  <meta name="description" content="Trois tests de positionnement politique sans filtre. Gauwchiste, facho droitardé ou bite molle centriste ? Répondez honnêtement si vous l'osez."/>
+  <meta property="og:title" content="Sale gauwchiste, sale facho ou sale centriste ? Faites le test."/>
+  <meta property="og:description" content="Trois quiz politiques sans langue de bois pour savoir enfin qui vous êtes vraiment."/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFhMWExOCIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8dGV4dCB4PSIzMiIgeT0iNDYiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQ0IiBmb250LXdlaWdodD0iNzAwIgogICAgICAgIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxYTFhMTgiPj88L3RleHQ+Cjwvc3ZnPg=="/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#fafaf8;--bg2:#f2f1ee;--bg3:#e8e7e2;--text:#1a1a18;--text2:#5a5a54;--text3:#9a9990;--border:rgba(0,0,0,0.1);--border2:rgba(0,0,0,0.18);--radius-md:8px;--radius-lg:14px;}
+    @media(prefers-color-scheme:dark){:root{--bg:#18181a;--bg2:#222224;--bg3:#2c2c2f;--text:#f0f0ec;--text2:#a0a09a;--text3:#606058;--border:rgba(255,255,255,0.09);--border2:rgba(255,255,255,0.16);}}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+    .page{max-width:800px;margin:0 auto;padding:3rem 1.25rem 5rem;flex:1;}
+    .site-header{text-align:center;margin-bottom:3rem;}
+    .site-badge{display:inline-block;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);border:0.5px solid var(--border2);padding:4px 14px;border-radius:99px;margin-bottom:1.25rem;}
+    .site-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,5.5vw,42px);line-height:1.15;margin-bottom:1rem;}
+    .site-title em{font-style:italic;color:var(--text2);}
+    .site-subtitle{font-size:15px;color:var(--text2);max-width:500px;margin:0 auto;line-height:1.65;}
+    .ad-slot{width:100%;min-height:90px;background:var(--bg2);border:0.5px dashed var(--border2);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;margin:2rem 0;overflow:hidden;}
+    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;margin-top:2.5rem;}
+    @media(max-width:540px){.cards{grid-template-columns:1fr;}}
+    .quiz-card{display:block;text-decoration:none;color:var(--text);border:0.5px solid var(--border2);border-radius:var(--radius-lg);padding:1.75rem 1.5rem;background:var(--bg);transition:border-color 0.2s,transform 0.2s,background 0.2s;position:relative;overflow:hidden;}
+    .quiz-card:hover{border-color:var(--text3);background:var(--bg2);transform:translateY(-2px);}
+    .card-icon{font-size:42px;line-height:1;margin-bottom:1rem;display:block;}
+    .card-label{font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:0.4rem;}
+    .card-title{font-family:'Playfair Display',Georgia,serif;font-size:18px;line-height:1.25;margin-bottom:0.65rem;}
+    .card-title em{font-style:italic;}
+    .card-desc{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:1.35rem;}
+    .card-cta{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:8px 15px;border:0.5px solid var(--border2);border-radius:var(--radius-md);background:transparent;color:var(--text);transition:background 0.15s;}
+    .quiz-card:hover .card-cta{background:var(--bg3);}
+    .card-watermark{position:absolute;bottom:-8px;right:-8px;font-size:72px;opacity:0.055;pointer-events:none;line-height:1;}
+    /* Centriste — mini carte dégradée */
+    .cards-minor{margin-top:0.85rem;}
+    .quiz-card-sm{display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--text);border:0.5px solid var(--border);border-radius:var(--radius-md);padding:0.9rem 1.1rem;background:var(--bg);opacity:0.52;transition:border-color 0.2s,opacity 0.2s,background 0.2s;position:relative;overflow:hidden;}
+    .quiz-card-sm:hover{border-color:var(--border2);background:var(--bg2);opacity:0.78;transform:none;}
+    .sm-icon{font-size:22px;line-height:1;flex-shrink:0;}
+    .sm-body{flex:1;min-width:0;}
+    .sm-label{font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:2px;}
+    .sm-title{font-size:13px;font-family:'Playfair Display',Georgia,serif;line-height:1.3;}
+    .sm-title em{font-style:italic;}
+    .sm-desc{font-size:11px;color:var(--text3);margin-top:2px;}
+    .sm-cta{font-size:11px;color:var(--text3);white-space:nowrap;flex-shrink:0;}
+    .sm-watermark{position:absolute;right:-4px;top:50%;transform:translateY(-50%);font-size:36px;opacity:0.04;pointer-events:none;}
+    .divider{display:flex;align-items:center;gap:1rem;margin:2.5rem 0 1.5rem;color:var(--text3);font-size:13px;}
+    .divider::before,.divider::after{content:'';flex:1;height:0.5px;background:var(--border);}
+    .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 2rem;}
+    @media(max-width:480px){.stats-row{grid-template-columns:1fr;}}
+    .stat-box{background:var(--bg2);border-radius:var(--radius-md);padding:1rem;text-align:center;border:0.5px solid var(--border);}
+    .stat-num{font-size:22px;font-weight:500;display:block;margin-bottom:2px;}
+    .stat-label{font-size:11px;color:var(--text3);}
+    footer{text-align:center;padding:1.5rem;border-top:0.5px solid var(--border);font-size:12px;color:var(--text3);}
+    footer a{color:var(--text3);}
+    .float-don{position:fixed;bottom:24px;right:20px;z-index:999;display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
+    .float-don a{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:500;text-decoration:none;color:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.18);transition:opacity 0.15s,transform 0.15s;}
+    .float-don a:hover{opacity:0.88;transform:translateY(-1px);}
+    .float-don .fk{background:#29abe0;}
+    .float-don .ft{background:#f97316;}
+    @media(max-width:480px){.float-don{bottom:16px;right:12px;}}
+  </style>
+</head>
+<body>
+<div class="float-don">
+  <a class="fk" href="https://ko-fi.com/Bienfaiteur" target="_blank" rel="noopener">☕ Café</a>
+  <a class="ft" href="https://fr.tipeee.com/user/shak-3" target="_blank" rel="noopener">💛 Tip</a>
+</div>
+
+<div class="page">
+  <div class="site-header">
+    <div class="site-badge">Tests de positionnement politique</div>
+    <h1 class="site-title">Qui êtes-vous <em>vraiment</em> ?</h1>
+    <p class="site-subtitle">Trois quiz sans filtre, sans diplomatie, sans pitié. Choisissez votre camp — ou laissez les questions choisir pour vous.</p>
+  </div>
+<div class="cards">
+    <a class="quiz-card" href="gauchiste.html">
+      <span class="card-icon">✊</span>
+      <div class="card-label">Test n°1</div>
+      <h2 class="card-title">Suis-je un <em>sale turbo-gauwchiste</em> ?</h2>
+      <p class="card-desc">Bourse, viande, Gramsci, Porsche… Chaque session repart de zéro. Tu ne sauras jamais ce qui tombe.</p>
+      <span class="card-cta">Faire le test →</span>
+      <div class="card-watermark">🚩</div>
+    </a>
+    <a class="quiz-card" href="droitard.html">
+      <span class="card-icon">🎩</span>
+      <div class="card-label">Test n°2</div>
+      <h2 class="card-title">Suis-je un <em>sale facho droitardé</em> ?</h2>
+      <p class="card-desc">Flat tax, immigration, libre marché, préférence nationale… Pour savoir jusqu'où ça va chez vous. Spoiler : assez loin.</p>
+      <span class="card-cta">Faire le test →</span>
+      <div class="card-watermark">🫡</div>
+    </a>
+  </div>
+  <div class="cards-minor">
+    <a class="quiz-card-sm" href="centriste.html">
+      <span class="sm-icon">🌀</span>
+      <div class="sm-body">
+        <span class="sm-label">Bonus — pour ceux qui ont besoin d'un quiz pour ne pas savoir</span>
+        <div class="sm-title">Suis-je une <em>sale bite molle centriste</em> ?</div>
+        <div class="sm-desc">Pour les indécis, les nuancés et les gens qui disent « en même temps » en dormant.</div>
+      </div>
+      <span class="sm-cta">Tenter quand même →</span>
+      <span class="sm-watermark">🤝</span>
+    </a>
+  </div>
+
+  <div class="divider">en bref</div>
+
+  <div class="stats-row">
+    <div class="stat-box"><span class="stat-num">100%</span><span class="stat-label">De mauvaise foi assumée</span></div>
+    <div class="stat-box"><span class="stat-num">∞</span><span class="stat-label">Dîners de famille sabotés</span></div>
+    <div class="stat-box"><span class="stat-num">0</span><span class="stat-label">Langue de bois</span></div>
+  </div>
+</div>
+
+<footer>
+  <p>Fait pour rigoler. Ne votez pas en fonction de vos résultats.</p>
+  <p style="margin-top:6px;">Soutenir : <a href="https://ko-fi.com/Bienfaiteur" target="_blank">Ko-fi</a> · <a href="https://fr.tipeee.com/user/shak-3" target="_blank">Tipeee</a></p>
+</footer>
+</body>
+</html>
