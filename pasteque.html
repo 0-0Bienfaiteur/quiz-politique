@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Suis-je une sale pastèque d'escrologiste ? | Le test qui ne ment pas</title>
+  <meta name="description" content="10 questions tirées au sort pour savoir si vous êtes un vrai écolo, une pastèque rouge dedans, ou juste quelqu'un qui trie le verre une fois par mois."/>
+  <meta property="og:title" content="Suis-je une sale pastèque d'escrologiste ?"/>
+  <meta property="og:description" content="Le test de positionnement écologique sans diplomatie. Questions aléatoires, 4 profils, zéro langue de bois recyclée."/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFhMWExOCIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8dGV4dCB4PSIzMiIgeT0iNDYiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQ0IiBmb250LXdlaWdodD0iNzAwIgogICAgICAgIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxYTFhMTgiPj88L3RleHQ+Cjwvc3ZnPg=="/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#fafaf8;--bg2:#f2f1ee;--bg3:#e8e7e2;--text:#1a1a18;--text2:#5a5a54;--text3:#9a9990;--border:rgba(0,0,0,0.1);--border2:rgba(0,0,0,0.18);--radius-md:8px;--radius-lg:14px;}
+    @media(prefers-color-scheme:dark){:root{--bg:#18181a;--bg2:#222224;--bg3:#2c2c2f;--text:#f0f0ec;--text2:#a0a09a;--text3:#606058;--border:rgba(255,255,255,0.09);--border2:rgba(255,255,255,0.16);}}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+    .page{max-width:680px;margin:0 auto;padding:2rem 1.25rem 4rem;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text3);text-decoration:none;margin-bottom:1.5rem;transition:color 0.15s;}
+    .back-link:hover{color:var(--text2);}
+    .hero{text-align:center;padding:2.5rem 1.5rem 2rem;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-lg);margin-bottom:1.5rem;position:relative;overflow:hidden;transition:background 0.6s ease,border-color 0.6s ease;}
+    .hero::after{content:'🍉';position:absolute;font-size:120px;right:-20px;top:-15px;opacity:0.09;transform:rotate(12deg);pointer-events:none;}
+    .hero-badge{display:inline-block;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--text2);border:0.5px solid var(--border2);padding:4px 14px;border-radius:99px;margin-bottom:1rem;}
+    .hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(22px,5vw,32px);line-height:1.2;margin-bottom:0.75rem;}
+    .hero h1 em{font-style:italic;color:var(--text2);}
+    .hero p{font-size:14px;color:var(--text2);max-width:440px;margin:0 auto;}
+    .progress-bar{height:3px;background:var(--bg3);border-radius:99px;overflow:hidden;margin-bottom:1rem;}
+    .progress-fill{height:100%;background:var(--text);border-radius:99px;transition:width 0.4s ease;}
+    .q-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text3);margin-bottom:0.5rem;}
+    .question-card{background:var(--bg);border:0.5px solid var(--border2);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1rem;}
+    .question-text{font-size:16px;font-weight:500;line-height:1.6;margin-bottom:1.25rem;}
+    .options{display:flex;flex-direction:column;gap:8px;}
+    .option{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border:0.5px solid var(--border);border-radius:var(--radius-md);cursor:pointer;font-size:14px;line-height:1.45;background:transparent;color:var(--text);text-align:left;width:100%;transition:border-color 0.15s,background 0.15s;font-family:inherit;}
+    .option:hover{border-color:var(--border2);background:var(--bg2);}
+    .option.selected{border-color:var(--text);background:var(--bg2);}
+    .option-dot{width:16px;height:16px;min-width:16px;border-radius:50%;border:0.5px solid var(--border2);display:flex;align-items:center;justify-content:center;margin-top:2px;transition:background 0.15s;}
+    .option.selected .option-dot{background:var(--text);border-color:var(--text);}
+    .option.selected .option-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--bg);}
+    .nav-row{display:flex;justify-content:flex-end;gap:12px;margin-top:0.75rem;}
+    .btn{padding:10px 22px;border-radius:var(--radius-md);font-size:14px;font-weight:500;cursor:pointer;border:0.5px solid var(--border2);background:transparent;color:var(--text);transition:background 0.15s,opacity 0.15s;font-family:inherit;}
+    .btn:hover{background:var(--bg2);}
+    .btn:disabled{opacity:0.3;cursor:default;pointer-events:none;}
+    .btn-primary{background:var(--text);color:var(--bg);border-color:var(--text);}
+    .btn-primary:hover{opacity:0.82;background:var(--text);}
+    .result-card{border:0.5px solid var(--border2);border-radius:var(--radius-lg);padding:2rem 1.5rem;background:var(--bg);text-align:center;}
+    .result-emoji{font-size:56px;display:block;margin-bottom:1rem;line-height:1;}
+    .result-title{font-family:'Playfair Display',Georgia,serif;font-size:24px;line-height:1.3;margin-bottom:0.5rem;}
+    .score-label{font-size:13px;color:var(--text2);font-weight:500;margin-bottom:0.75rem;}
+    .score-bar-wrap{height:8px;background:var(--bg3);border-radius:99px;overflow:hidden;margin:0.5rem 0 1.5rem;}
+    .score-bar-fill{height:100%;background:var(--text);border-radius:99px;transition:width 1s cubic-bezier(.4,0,.2,1);}
+    .result-desc{font-size:15px;color:var(--text2);line-height:1.75;max-width:500px;margin:0 auto 1.75rem;text-align:left;}
+    .breakdown{display:flex;flex-direction:column;gap:6px;margin:0 0 1.5rem;text-align:left;}
+    .breakdown-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:7px 12px;background:var(--bg2);border-radius:var(--radius-md);}
+    .bd-label{color:var(--text2);}
+    .bd-val{font-weight:500;letter-spacing:0.05em;}
+    .don-section{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin-top:1.5rem;text-align:center;}
+    .don-section h3{font-size:16px;font-weight:500;margin-bottom:0.4rem;}
+    .don-section p{font-size:13px;color:var(--text2);margin-bottom:1.25rem;}
+    .don-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+    .btn-kofi{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:var(--radius-md);font-size:14px;font-weight:500;text-decoration:none;border:0.5px solid var(--border2);background:#29abe0;color:#fff;transition:opacity 0.15s;}
+    .btn-kofi:hover{opacity:0.85;}
+    .books-section{margin-top:1.5rem;}
+    .books-title{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:0.09em;color:var(--text3);margin-bottom:0.75rem;text-align:center;}
+    .books-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;}
+    .book-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-md);padding:12px;text-decoration:none;color:var(--text);transition:border-color 0.15s,background 0.15s;display:flex;flex-direction:column;gap:4px;}
+    .book-card:hover{border-color:var(--border2);background:var(--bg3);}
+    .book-cover{font-size:28px;margin-bottom:4px;line-height:1;}
+    .book-title{font-size:13px;font-weight:500;line-height:1.35;}
+    .book-author{font-size:11px;color:var(--text3);}
+    .book-tag{font-size:10px;color:var(--text3);border:0.5px solid var(--border);display:inline-block;padding:2px 7px;border-radius:99px;margin-top:4px;width:fit-content;}
+    .float-don{position:fixed;bottom:24px;right:20px;z-index:999;display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
+    .float-don a{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:500;text-decoration:none;color:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.18);transition:opacity 0.15s,transform 0.15s;}
+    .float-don a:hover{opacity:0.88;transform:translateY(-1px);}
+    .float-don .fk{background:#29abe0;}
+    .float-don .ft{background:#f97316;}
+    footer{text-align:center;margin-top:3rem;padding-top:1.5rem;border-top:0.5px solid var(--border);font-size:12px;color:var(--text3);}
+    footer a{color:var(--text3);}
+    @media(max-width:480px){.don-btns{flex-direction:column;align-items:center;}.float-don{bottom:16px;right:12px;}}
+  </style>
+</head>
+<body>
+<div class="float-don">
+  <a class="fk" href="https://ko-fi.com/Bienfaiteur" target="_blank" rel="noopener">☕ Café</a>
+  <a class="ft" href="https://fr.tipeee.com/user/shak-3" target="_blank" rel="noopener">💛 Tip</a>
+</div>
+<div class="page">
+  <a class="back-link" href="index.html">← Retour à l'accueil</a>
+  <div class="hero" id="hero">
+    <div class="hero-badge">Test de positionnement écologique</div>
+    <h1>Suis-je une <em>sale pastèque d'escrologiste</em> ?</h1>
+    <p>10 questions tirées au sort. Vert dehors, rouge dedans — ou juste tiède partout ?</p>
+  </div>
+  <div id="quiz-view">
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <div class="q-meta"><span id="q-counter">Question 1 / 10</span></div>
+    <div class="question-card">
+      <div class="question-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-primary" id="btn-next" onclick="nextQ()" disabled>Suivant →</button>
+    </div>
+  </div>
+  <div id="result-view" style="display:none;"></div>
+  <footer>
+    <p>Un quiz fait pour rigoler — mais le réchauffement climatique, lui, ne rigole pas.</p>
+    <p style="margin-top:6px;">Soutenir : <a href="https://ko-fi.com/Bienfaiteur" target="_blank">Ko-fi</a> · <a href="https://fr.tipeee.com/user/shak-3" target="_blank">Tipeee</a> · <a href="index.html">Autres quiz</a></p>
+  </footer>
+</div>
+
+<script>
+const BANK = [
+
+  // ── VIE QUOTIDIENNE ──────────────────────────────
+  { cat:"Quotidien", q:"Vous avez un tote bag. Combien en avez-vous exactement ?",
+    options:[{text:"Un seul, j'ai pas de stock.",pts:0},{text:"Deux ou trois, c'est pratique.",pts:1},{text:"Une collection. Certains ont des slogans.",pts:2},{text:"Assez pour alimenter une petite boutique de quartier engagée.",pts:3}]},
+
+  { cat:"Quotidien", q:"Votre rapport au compost à la maison ?",
+    options:[{text:"Aucun. C'est pour les maisons avec jardin.",pts:0},{text:"Je trie les déchets, c'est déjà bien.",pts:1},{text:"J'ai un lombricomposteur sur mon balcon de 4m².",pts:2},{text:"J'ai nommé mes vers de terre.",pts:3}]},
+
+  { cat:"Quotidien", q:"On vous offre une bouteille d'eau en plastique. Vous…",
+    options:[{text:"Buvez et jetez, c'est recyclable non ?",pts:0},{text:"Acceptez en notant que c'est pas top.",pts:1},{text:"Déclinez poliment et sortez votre gourde isotherme.",pts:2},{text:"Sortez votre gourde, expliquez l'impact des microplastiques et proposez une alternative à l'hôte.",pts:3}]},
+
+  { cat:"Quotidien", q:"Votre mode de transport principal en ville ?",
+    options:[{text:"La voiture, c'est le plus pratique.",pts:0},{text:"Les transports en commun, généralement.",pts:1},{text:"Le vélo ou la marche par principe.",pts:2},{text:"Le vélo-cargo pour tout, y compris les déménagements.",pts:3}]},
+
+  { cat:"Quotidien", q:"Vous faites vos courses. Votre démarche ?",
+    options:[{text:"Je prends ce qui est disponible et pas cher.",pts:0},{text:"Je regarde l'origine des produits parfois.",pts:1},{text:"Marché local, saison, vrac — j'essaie.",pts:2},{text:"AMAP, producteur direct, zéro emballage, zéro grande surface.",pts:3}]},
+
+  { cat:"Quotidien", q:"Une tomate en janvier au supermarché. C'est…",
+    options:[{text:"Une tomate. Je la prends si elle me plaît.",pts:0},{text:"Pas idéal, mais parfois on a envie de salade.",pts:1},{text:"Une aberration agricole que je refuse d'acheter.",pts:2},{text:"Le symbole de tout ce qui ne va pas dans notre système alimentaire mondialisé.",pts:3}]},
+
+  { cat:"Quotidien", q:"Votre dernier achat de vêtements ?",
+    options:[{text:"Zara ou H&M, j'aime les soldes.",pts:0},{text:"Des marques 'responsables' — au moins l'étiquette le dit.",pts:1},{text:"Seconde main systématiquement.",pts:2},{text:"Je ne rachète rien depuis 18 mois. Je répare.",pts:3}]},
+
+  { cat:"Quotidien", q:"Il fait chaud. Vous avez la clim. Vous…",
+    options:[{text:"Mettez à fond, c'est pour ça qu'elle est là.",pts:0},{text:"L'utilisez modérément, fenêtres fermées.",pts:1},{text:"Evitez et optez pour ventilation naturelle.",pts:2},{text:"N'avez pas de clim et vous en vantez.",pts:3}]},
+
+  { cat:"Quotidien", q:"Un ami commande une pizza livrée par scooter. Vous…",
+    options:[{text:"En commandez une aussi.",pts:0},{text:"Mangez la vôtre sans faire de commentaire.",pts:1},{text:"Notez que la livraison en scooter thermique c'est pas ouf.",pts:2},{text:"Avez déjà calculé l'empreinte carbone par pizza livrée et en parlez.",pts:3}]},
+
+  { cat:"Quotidien", q:"Votre smartphone a 3 ans. Il marche bien. Vous…",
+    options:[{text:"Le changez, le nouveau modèle est sorti.",pts:0},{text:"Hésitez mais attendez encore un peu.",pts:1},{text:"Le gardez jusqu'à ce qu'il rende l'âme.",pts:2},{text:"L'avez déjà fait réparer deux fois et envisagez un Fairphone pour le prochain.",pts:3}]},
+
+  // ── ALIMENTATION ─────────────────────────────────
+  { cat:"Alimentation", q:"Votre consommation de viande ?",
+    options:[{text:"Quotidienne, c'est normal et c'est bon.",pts:0},{text:"Réduite, surtout pour le budget.",pts:1},{text:"Quasi végétarienne par conviction.",pts:2},{text:"Végane — la viande c'est fini depuis des années.",pts:3}]},
+
+  { cat:"Alimentation", q:"On vous dit qu'un burger végétal est écolo. Vous…",
+    options:[{text:"Trouvez ça bien, au moins ça remplace la viande.",pts:0},{text:"Acceptez mais notez que c'est ultra-transformé.",pts:1},{text:"Demandez d'où viennent les protéines de soja et leur bilan hydrique.",pts:2},{text:"Avez une position nuancée sur l'ultra-transformation et préférez les légumineuses brutes.",pts:3}]},
+
+  { cat:"Alimentation", q:"Du foie gras à Noël. Vous…",
+    options:[{text:"En reprenez une deuxième fois, c'est Noël.",pts:0},{text:"En mangez un peu par tradition sans trop y penser.",pts:1},{text:"Déclinez poliment depuis que vous connaissez le processus.",pts:2},{text:"Avez déjà organisé une alternative végane pour tout le repas de famille.",pts:3}]},
+
+  { cat:"Alimentation", q:"L'agriculture bio, c'est…",
+    options:[{text:"Un truc de bobos pour vendre plus cher.",pts:0},{text:"Bien en théorie mais pas toujours accessible.",pts:1},{text:"Un minimum syndical, mais insuffisant sans circuit court.",pts:2},{text:"Un label parmi d'autres — ce qui compte c'est le modèle agro-écologique global.",pts:3}]},
+
+  { cat:"Alimentation", q:"Vous êtes invité chez des amis. Il y a du bœuf. Vous…",
+    options:[{text:"Mangez sans problème.",pts:0},{text:"Mangez en notant mentalement votre score carbone mensuel.",pts:1},{text:"Mangez pour ne pas froisser mais avez prévenu en amont.",pts:2},{text:"Avez proposé d'apporter un plat végétal pour partager.",pts:3}]},
+
+  { cat:"Alimentation", q:"Votre avis sur l'entomophagie (manger des insectes) ?",
+    options:[{text:"Hors de question, c'est dégoûtant.",pts:0},{text:"Pourquoi pas pour les autres, mais pas moi.",pts:1},{text:"Logique écologiquement, je suis prêt·e à essayer.",pts:2},{text:"Vous en avez déjà cuisinés et vous défendez ça activement.",pts:3}]},
+
+  // ── VOYAGE & MOBILITÉ ────────────────────────────
+  { cat:"Voyage", q:"Vous partez en vacances. La destination est à 1000 km. Vous…",
+    options:[{text:"Prenez l'avion, c'est rapide.",pts:0},{text:"Hésitez entre avion et train selon le prix.",pts:1},{text:"Prenez le train systématiquement.",pts:2},{text:"Avez renoncé à l'avion depuis des années et en faites un principe.",pts:3}]},
+
+  { cat:"Voyage", q:"Un week-end à Barcelone pour 49€ aller-retour. Vous…",
+    options:[{text:"Réservez immédiatement.",pts:0},{text:"Êtes tenté mais pensez à l'impact.",pts:1},{text:"Refusez et cherchez une alternative en train.",pts:2},{text:"Signalez à vos amis que le prix bas ne tient pas compte des externalités carbone.",pts:3}]},
+
+  { cat:"Voyage", q:"Les croisières, c'est…",
+    options:[{text:"Idéal : tout inclus et on découvre plein d'endroits.",pts:0},{text:"Pratique mais pas très écolo, j'admets.",pts:1},{text:"Un des pires modes de voyage en termes d'impact — je n'y mettrai jamais les pieds.",pts:2},{text:"Une industrie criminelle pour l'environnement marin et les villes portuaires.",pts:3}]},
+
+  { cat:"Voyage", q:"Vous louez une voiture pour les vacances. Vous choisissez…",
+    options:[{text:"La moins chère, peu importe le moteur.",pts:0},{text:"Quelque chose de raisonnable en taille.",pts:1},{text:"Le modèle le plus sobre ou électrique disponible.",pts:2},{text:"Vous avez renoncé et planifié tout le séjour en transports locaux.",pts:3}]},
+
+  // ── ÉNERGIE & LOGEMENT ───────────────────────────
+  { cat:"Énergie", q:"Vous emménagez. Vous choisissez votre fournisseur d'énergie…",
+    options:[{text:"Le moins cher sans regarder les détails.",pts:0},{text:"EDF par défaut.",pts:1},{text:"Un fournisseur 100% renouvelable.",pts:2},{text:"Enercoop ou équivalent, et vous avez installé un compteur de consommation.",pts:3}]},
+
+  { cat:"Énergie", q:"Votre position sur le nucléaire ?",
+    options:[{text:"Pour — c'est propre, fiable et français.",pts:0},{text:"Ambivalent — pas de CO2 mais les déchets posent question.",pts:1},{text:"Contre — le risque et les déchets sont inacceptables.",pts:2},{text:"Contre mais avec une position détaillée sur les scénarios 100% renouvelables et la sobriété énergétique.",pts:3}]},
+
+  { cat:"Énergie", q:"Il fait froid. Vous chauffez à quelle température ?",
+    options:[{text:"22-23°, j'aime être à l'aise.",pts:0},{text:"20-21°, la norme.",pts:1},{text:"18-19°, pull obligatoire et c'est assumé.",pts:2},{text:"17° maxi. Je me plains parfois mais je tiens bon.",pts:3}]},
+
+  { cat:"Énergie", q:"Les panneaux solaires sur votre logement. C'est…",
+    options:[{text:"Trop cher pour un résultat incertain.",pts:0},{text:"Bien mais je n'ai pas encore sauté le pas.",pts:1},{text:"Installés ou en cours — c'est une priorité.",pts:2},{text:"Installés avec revente du surplus et audit énergétique complet du bâtiment.",pts:3}]},
+
+  // ── MILITANTISME & POLITIQUE ─────────────────────
+  { cat:"Militantisme", q:"La dernière action de désobéissance civile éco — jet de soupe sur un tableau. Vous pensez…",
+    options:[{text:"C'est stupide et contre-productif.",pts:0},{text:"Le message est juste mais la méthode divise.",pts:1},{text:"La désobéissance civile est historiquement nécessaire pour faire bouger les lignes.",pts:2},{text:"Vous comprenez et avez déjà participé à une action similaire.",pts:3}]},
+
+  { cat:"Militantisme", q:"Votre rapport aux marches pour le climat ?",
+    options:[{text:"J'y suis jamais allé, ça ne sert à rien.",pts:0},{text:"Je suis globalement d'accord mais sans m'y engager.",pts:1},{text:"J'y participe quand je peux.",pts:2},{text:"Je co-organise ou je vais à toutes les actions.",pts:3}]},
+
+  { cat:"Militantisme", q:"On vous parle d'Extinction Rebellion. Vous…",
+    options:[{text:"Trouvez que c'est des extrémistes qui bloquent la circulation.",pts:0},{text:"Comprenez le fond même si certaines méthodes vous dérangent.",pts:1},{text:"Soutenez la démarche et avez peut-être déjà participé.",pts:2},{text:"Êtes membre actif ou avez une analyse de la stratégie de perturbation radicale.",pts:3}]},
+
+  { cat:"Militantisme", q:"Un élu local propose un parking supplémentaire pour le centre-ville. Vous…",
+    options:[{text:"Trouvez ça utile.",pts:0},{text:"Prefereriez des transports en commun mais bon.",pts:1},{text:"Signez la pétition contre et écrivez au conseil municipal.",pts:2},{text:"Préparez une intervention en conseil municipal avec données sur l'artificialisation des sols.",pts:3}]},
+
+  { cat:"Militantisme", q:"On vous parle de 'décroissance'. Vous…",
+    options:[{text:"Trouvez ça irréaliste et dangereux pour l'emploi.",pts:0},{text:"Comprenez l'idée mais doutez de l'application.",pts:1},{text:"Pensez que c'est inévitable et préférable à l'effondrement.",pts:2},{text:"Avez lu Serge Latouche et animez des ateliers sur le sujet.",pts:3}]},
+
+  // ── GREENWASHING & ENTREPRISES ───────────────────
+  { cat:"Greenwashing", q:"Une grande marque annonce être 'neutre en carbone'. Vous…",
+    options:[{text:"Trouvez ça bien, au moins ils font un effort.",pts:0},{text:"Restez sceptique mais sans aller chercher plus loin.",pts:1},{text:"Vérifiez le rapport et les crédits carbone utilisés.",pts:2},{text:"Tweetez le rapport de l'ONG qui démontre que c'est du greenwashing pur.",pts:3}]},
+
+  { cat:"Greenwashing", q:"McDonald's lance un burger 'éco-responsable'. Votre réaction ?",
+    options:[{text:"Cool si c'est bon.",pts:0},{text:"C'est mieux que rien, même symboliquement.",pts:1},{text:"Du greenwashing. Le problème c'est le modèle, pas le burger.",pts:2},{text:"Un exemple parfait de récupération marketing qui délégitime le vrai débat.",pts:3}]},
+
+  { cat:"Greenwashing", q:"Une paille en papier à la place d'une en plastique. C'est…",
+    options:[{text:"Une bonne initiative.",pts:0},{text:"Un début, mais il faudrait surtout réduire les pailles.",pts:1},{text:"De la communication. La paille ce n'est pas le vrai problème.",pts:2},{text:"L'arbre qui cache la forêt — pendant ce temps les emballages plastique explosent.",pts:3}]},
+
+  { cat:"Greenwashing", q:"Votre banque annonce investir dans 'la finance verte'. Vous…",
+    options:[{text:"Êtes rassuré, au moins elle bouge.",pts:0},{text:"Demandez ce que ça veut dire concrètement.",pts:1},{text:"Avez déjà changé de banque pour La Nef ou le Crédit Coopératif.",pts:2},{text:"Savez que votre banque finance encore des projets fossiles et préparez un thread.",pts:3}]},
+
+  // ── SOCIÉTÉ & SYSTÈME ────────────────────────────
+  { cat:"Société", q:"Le problème écologique, c'est d'abord…",
+    options:[{text:"Les comportements individuels — chacun doit faire sa part.",pts:0},{text:"Une combinaison d'individuel et de systémique.",pts:1},{text:"Le système économique qui structure les choix — sans changer ça, rien ne change.",pts:2},{text:"Le capitalisme extractiviste — la crise écologique ne peut pas se résoudre dans le cadre qui l'a produite.",pts:3}]},
+
+  { cat:"Société", q:"La taxe carbone, vous êtes…",
+    options:[{text:"Contre — c'est une taxe de plus pour les gens ordinaires.",pts:0},{text:"Pour si elle est bien redistribuée.",pts:1},{text:"Pour et vous connaissez les modèles de dividende carbone.",pts:2},{text:"Pour comme premier outil parmi d'autres dans une planification écologique plus large.",pts:3}]},
+
+  { cat:"Société", q:"On vous parle d'éco-anxiété. Vous…",
+    options:[{text:"Pensez qu'il faut relativiser.",pts:0},{text:"Comprenez mais essayez de ne pas trop y penser.",pts:1},{text:"La ressentez et pensez que c'est une réponse rationnelle à une situation réelle.",pts:2},{text:"L'avez travaillée en thérapie et transformée en engagement militant.",pts:3}]},
+
+  { cat:"Société", q:"Une zone à faible émission (ZFE) exclut les vieilles voitures. C'est…",
+    options:[{text:"Injuste pour ceux qui n'ont pas les moyens de changer.",pts:0},{text:"Nécessaire mais mal accompagné socialement.",pts:1},{text:"Un bon outil si couplé à de vraies alternatives de transport.",pts:2},{text:"Une politique incomplète sans réforme des transports publics et aides à la conversion.",pts:3}]},
+
+  { cat:"Société", q:"Les pays du Sud qui veulent se développer et émettre du CO2. Vous leur dites…",
+    options:[{text:"Qu'ils doivent quand même respecter les objectifs climatiques.",pts:0},{text:"Que c'est compliqué — ils ont droit au développement aussi.",pts:1},{text:"Que les pays riches qui ont déjà pollué doivent payer pour leur transition.",pts:2},{text:"Que la dette écologique des pays du Nord est immense et qu'un transfert massif de technologie et de financements est une obligation.",pts:3}]},
+
+  // ── BIODIVERSITÉ ─────────────────────────────────
+  { cat:"Biodiversité", q:"Les pesticides dans l'agriculture. Votre position ?",
+    options:[{text:"Nécessaires pour nourrir la planète.",pts:0},{text:"À réduire progressivement.",pts:1},{text:"À interdire massivement, avec accompagnement des agriculteurs.",pts:2},{text:"Vous connaissez le rapport Inserm sur les effets sanitaires et l'avez partagé au moins une fois.",pts:3}]},
+
+  { cat:"Biodiversité", q:"Un golf est construit sur des terres agricoles. Vous…",
+    options:[{text:"Trouvez que ça peut dynamiser le tourisme local.",pts:0},{text:"Êtes dubitatif mais c'est une décision locale.",pts:1},{text:"Signez la pétition contre — un golf consomme des quantités d'eau et de pesticides indécentes.",pts:2},{text:"Avez un avis détaillé sur l'artificialisation des sols et les zones humides préservées.",pts:3}]},
+
+  { cat:"Biodiversité", q:"Votre jardin ou balcon. Vous…",
+    options:[{text:"N'y pensez pas trop.",pts:0},{text:"Avez quelques plantes.",pts:1},{text:"Avez planté des espèces locales pour les pollinisateurs.",pts:2},{text:"Avez un potager, un hôtel à insectes, et n'utilisez aucun produit chimique.",pts:3}]},
+
+  { cat:"Biodiversité", q:"On annonce la disparition d'une espèce d'insecte peu connue. Vous…",
+    options:[{text:"Passez à autre chose rapidement.",pts:0},{text:"Trouvez ça triste mais n'y revenez pas.",pts:1},{text:"Cherchez l'article de fond pour comprendre l'impact écosystémique.",pts:2},{text:"Partagez l'info avec un contexte sur l'effondrement des insectivores et le sixième effondrement.",pts:3}]},
+
+  // ── NUMÉRIQUE ────────────────────────────────────
+  { cat:"Numérique", q:"L'impact carbone du numérique, vous…",
+    options:[{text:"N'y avez jamais pensé.",pts:0},{text:"Avez entendu que c'était significatif.",pts:1},{text:"Avez réduit vos emails lourds, le streaming en 4K et nettoyé votre cloud.",pts:2},{text:"Avez calculé votre empreinte numérique et en parlez régulièrement.",pts:3}]},
+
+  { cat:"Numérique", q:"Le streaming vidéo et son impact. Vous…",
+    options:[{text:"Streamez autant que vous voulez — c'est dématérialisé.",pts:0},{text:"Avez vaguement conscience que ça consomme de l'énergie.",pts:1},{text:"Avez réduit la qualité vidéo et téléchargez plutôt que streamez.",pts:2},{text:"Avez un avis sur les data centers et leur consommation d'eau.",pts:3}]},
+
+  // ── BONUS ──────────────────────────────────────
+  { cat:"Bonus", q:"Votre sentiment quand vous voyez quelqu'un jeter un mégot par terre ?",
+    options:[{text:"Bof, ça arrive.",pts:0},{text:"Ça vous agace un peu.",pts:1},{text:"Vous le dites parfois directement.",pts:2},{text:"Vous ramassez et le lui rendez.",pts:3}]},
+
+  { cat:"Bonus", q:"On vous dit que l'écologie est 'un luxe de riches'. Vous…",
+    options:[{text:"Trouvez que c'est un peu vrai.",pts:0},{text:"Nuancez : tout dépend des politiques mises en place.",pts:1},{text:"Dites que la pollution frappe d'abord les plus pauvres — l'écologie est une question sociale.",pts:2},{text:"Développez le concept de justice environnementale et l'éco-féminisme.",pts:3}]},
+
+  { cat:"Bonus", q:"Vous recevez un colis Amazon avec 200% d'emballage. Vous…",
+    options:[{text:"Ouvrez et jetez sans y penser.",pts:0},{text:"Recycllez soigneusement le carton.",pts:1},{text:"Pestez et laissez un avis négatif sur les emballages.",pts:2},{text:"Avez arrêté Amazon depuis longtemps et achetez en direct ou local.",pts:3}]},
+
+  { cat:"Bonus", q:"'Chaque geste compte.' Vous répondez…",
+    options:[{text:"Acquiescez, c'est vrai.",pts:0},{text:"Oui, même si c'est insuffisant sans politiques globales.",pts:1},{text:"C'est vrai mais ce discours individualiste arrange les grandes entreprises polluantes.",pts:2},{text:"Citez l'étude montrant que 100 entreprises sont responsables de 71% des émissions mondiales.",pts:3}]},
+
+  { cat:"Bonus", q:"Votre réaction face au mot 'développement durable' ?",
+    options:[{text:"Un bon objectif.",pts:0},{text:"Un concept utile mais souvent détourné.",pts:1},{text:"Un oxymore inventé pour rassurer sans remettre en cause la croissance.",pts:2},{text:"Du vocabulaire corporate qui a vidé le débat écologique de sa substance critique depuis 30 ans.",pts:3}]},
+
+  { cat:"Bonus", q:"Vous venez de finir un repas. L'addition montre que vous avez mangé un steak. Vous…",
+    options:[{text:"Payez sans vous poser de question.",pts:0},{text:"Notez que vous avez un peu dépassé votre quota carbone du jour.",pts:1},{text:"Compensez mentalement en mangeant végé les 3 prochains jours.",pts:2},{text:"N'êtes pas dans cette situation — vous avez arrêté le bœuf il y a longtemps.",pts:3}]},
+
+  { cat:"Bonus", q:"Un politicien dit vouloir 'concilier écologie et économie'. Vous…",
+    options:[{text:"Trouvez ça rassurant et réaliste.",pts:0},{text:"Attendez de voir les mesures concrètes.",pts:1},{text:"Savez que dans 90% des cas 'l'économie' l'emporte dans le compromis.",pts:2},{text:"Demandez qui définit 'l'économie' dans cette phrase et à qui elle profite.",pts:3}]},
+];
+
+const NB_QUESTIONS = 10;
+
+const booksPerProfile = {
+  0:[
+    {emoji:"🌍",title:"Le Monde sans fin",author:"Jancovici & Blain",tag:"BD accessible sur l'énergie",url:"https://www.amazon.fr/dp/2205086898"},
+    {emoji:"📗",title:"Demain",author:"C. Dion & M. Laurent",tag:"Inspirant et concret",url:"https://www.amazon.fr/dp/2290136476"},
+    {emoji:"📘",title:"Nous sommes le feu",author:"J. de Selys",tag:"Pour comprendre l'urgence",url:"https://www.amazon.fr/dp/2930822287"},
+  ],
+  1:[
+    {emoji:"📙",title:"La Frugalité heureuse",author:"P. Fabrice",tag:"Décroissance douce",url:"https://www.amazon.fr/dp/2330124201"},
+    {emoji:"🌱",title:"Tout peut changer",author:"N. Klein",tag:"Capitalisme vs climat",url:"https://www.amazon.fr/dp/2742793372"},
+    {emoji:"📕",title:"Le Bug humain",author:"S. Bohler",tag:"Psychologie & écologie",url:"https://www.amazon.fr/dp/2221239555"},
+  ],
+  2:[
+    {emoji:"📘",title:"L'Écologie en questions",author:"F. Ramade",tag:"Pour aller plus loin",url:"https://www.amazon.fr/dp/2100816284"},
+    {emoji:"🌿",title:"Éloge de la décroissance",author:"S. Latouche",tag:"Le texte fondateur",url:"https://www.amazon.fr/dp/2916573186"},
+    {emoji:"📗",title:"Justice climatique",author:"M. Robinson",tag:"Droits humains & climat",url:"https://www.amazon.fr/dp/2356876022"},
+  ],
+  3:[
+    {emoji:"🚩",title:"Une écologie décoloniale",author:"M. Vergès",tag:"Écologie et domination",url:"https://www.amazon.fr/dp/2021388824"},
+    {emoji:"📕",title:"La Terre, sinon rien",author:"V. Semal",tag:"Politique de l'effondrement",url:"https://www.amazon.fr/dp/2757898884"},
+    {emoji:"🌱",title:"Effondrement",author:"J. Diamond",tag:"Classique indispensable",url:"https://www.amazon.fr/dp/2070394107"},
+  ],
+};
+
+const results = [
+  {min:0,max:0.25,emoji:"🛒",title:"L'Inconscient écologique",
+   desc:"Vous recyclez peut-être le verre une fois par mois. Le reste du temps, c'est business as usual. La bonne nouvelle : vous avez au moins fait ce quiz. La mauvaise : vous avez répondu honnêtement.",booksKey:0},
+  {min:0.25,max:0.5,emoji:"♻️",title:"L'Écolo du dimanche",
+   desc:"Vous faites des efforts — vraiment. Le tote bag, le tri sélectif, quelques bio. Mais vous prenez encore l'avion sans drama et votre Netflix tourne en 4K. Demi-pastèque. Courage.",booksKey:1},
+  {min:0.5,max:0.75,emoji:"🌿",title:"La Pastèque confirmée",
+   desc:"Vert dehors, et assez rouge dedans. Vous avez des convictions structurées, vous les appliquez au quotidien et vous savez que le problème est systémique. Votre entourage vous trouve parfois pénible. C'est le prix.",booksKey:2},
+  {min:0.75,max:1.01,emoji:"🍉",title:"Turbo-pastèque certifiée",
+   desc:"Félicitations. Vous avez atteint le niveau maximum. Vous n'avez plus de voiture, plus de viande, peut-être plus d'avion. Vous connaissez le bilan carbone de votre savon. Vous êtes soit sauveur du monde soit légèrement épuisant en soirée — probablement les deux.",booksKey:3},
+];
+
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function pick(arr,n){return shuffle(arr).slice(0,n);}
+
+let session=[],answers=[],current=0;
+
+function initSession(){
+  const drawn=pick(BANK,NB_QUESTIONS);
+  session=drawn.map(q=>({...q,options:shuffle(q.options)}));
+  answers=new Array(NB_QUESTIONS).fill(null);
+  current=0;
+}
+
+function updateHeroColor(){
+  const qa=current;
+  if(qa===0){document.getElementById('hero').style.background='';document.getElementById('hero').style.borderColor='';return;}
+  const pts=answers.slice(0,qa).reduce((s,a,i)=>s+(a!==null?session[i].options[a].pts:0),0);
+  const maxPts=qa*3;
+  const scoreRatio=pts/maxPts;
+  const progressRatio=qa/NB_QUESTIONS;
+  const alpha=progressRatio*scoreRatio*0.45;
+  const hero=document.getElementById('hero');
+  hero.style.background=`rgba(34,139,34,${alpha})`;
+  hero.style.borderColor=`rgba(34,139,34,${Math.min(alpha*2.5,0.55)})`;
+}
+
+function render(){
+  const q=session[current];
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-counter').textContent=`Question ${current+1} / ${NB_QUESTIONS}`;
+  document.getElementById('progress').style.width=`${(current/NB_QUESTIONS)*100}%`;
+  const optDiv=document.getElementById('options');
+  optDiv.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='option'+(answers[current]===i?' selected':'');
+    btn.innerHTML=`<span class="option-dot"></span><span>${opt.text}</span>`;
+    btn.onclick=()=>{
+      answers[current]=i;render();
+      if(current<NB_QUESTIONS-1){setTimeout(()=>{nextQ();},220);}
+      else{setTimeout(()=>{showResult();},220);}
+    };
+    optDiv.appendChild(btn);
+  });
+  const nx=document.getElementById('btn-next');
+  nx.style.display='none';
+}
+
+function nextQ(){
+  if(answers[current]===null)return;
+  if(current===NB_QUESTIONS-1){showResult();return;}
+  current++;updateHeroColor();render();
+}
+
+function showResult(){
+  const total=answers.reduce((s,a,i)=>s+(a!==null?session[i].options[a].pts:0),0);
+  const maxPts=NB_QUESTIONS*3;
+  const ratio=total/maxPts;
+  const pct=Math.round(ratio*100);
+  const res=results.find(r=>ratio>=r.min&&ratio<r.max)||results[results.length-1];
+  const catMap={};
+  session.forEach((q,i)=>{
+    if(!catMap[q.cat])catMap[q.cat]={pts:0,max:0};
+    catMap[q.cat].max+=3;
+    if(answers[i]!==null)catMap[q.cat].pts+=session[i].options[answers[i]].pts;
+  });
+  const breakdown=Object.entries(catMap).map(([label,{pts,max}])=>{
+    const dots='●'.repeat(pts)+'○'.repeat(max-pts);
+    return `<div class="breakdown-row"><span class="bd-label">${label}</span><span class="bd-val">${dots} ${pts}/${max}</span></div>`;
+  }).join('');
+  const books=booksPerProfile[res.booksKey]||[];
+  const booksHtml=books.map(b=>`
+    <a class="book-card" href="${b.url}" target="_blank" rel="noopener sponsored">
+      <div class="book-cover">${b.emoji}</div>
+      <div class="book-title">${b.title}</div>
+      <div class="book-author">${b.author}</div>
+      <span class="book-tag">${b.tag}</span>
+    </a>`).join('');
+  document.getElementById('quiz-view').style.display='none';
+  const rv=document.getElementById('result-view');
+  rv.style.display='block';
+  rv.innerHTML=`
+    <div class="result-card">
+      <span class="result-emoji">${res.emoji}</span>
+      <div class="result-title">${res.title}</div>
+      <div class="score-label">Score : ${total} / ${maxPts} pts — ${pct}% de pastèquitude</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill" id="sfill" style="width:0%"></div></div>
+      <p class="result-desc">${res.desc}</p>
+      <div class="breakdown">${breakdown}</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:0.5rem;">
+        <button class="btn" onclick="restart()">↺ Nouveau tirage</button>
+        <a class="btn" href="gauchiste.html">Tester le quiz gauwchiste →</a>
+      </div>
+    </div>
+    <div class="don-section">
+      <h3>Ce quiz était gratuit 🍉</h3>
+      <p>Si vous avez aimé — ou si votre résultat vous a mis mal à l'aise — un petit café ?</p>
+      <div class="don-btns">
+        <a class="btn-kofi" href="https://ko-fi.com/Bienfaiteur" target="_blank" rel="noopener">☕ Offrir un café sur Ko-fi</a>
+      </div>
+    </div>
+    <div class="books-section">
+      <div class="books-title">📚 Lectures recommandées pour votre profil</div>
+      <div class="books-grid">${booksHtml}</div>
+      <p style="font-size:11px;color:var(--text3);text-align:center;margin-top:8px;">Liens affiliés Amazon — achat sans surcoût pour vous.</p>
+    </div>`;
+  setTimeout(()=>{const f=document.getElementById('sfill');if(f)f.style.width=pct+'%';},120);
+}
+
+function restart(){
+  document.getElementById('result-view').style.display='none';
+  document.getElementById('quiz-view').style.display='block';
+  initSession();render();
+}
+
+initSession();render();
+</script>
+</body>
+</html>

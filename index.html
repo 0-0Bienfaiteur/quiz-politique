@@ -35,10 +35,13 @@
     .card-cta{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:8px 15px;border:0.5px solid var(--border2);border-radius:var(--radius-md);background:transparent;color:var(--text);transition:background 0.15s;}
     .quiz-card:hover .card-cta{background:var(--bg3);}
     .card-watermark{position:absolute;bottom:-8px;right:-8px;font-size:72px;opacity:0.055;pointer-events:none;line-height:1;}
-    /* Centriste — mini carte dégradée */
-    .cards-minor{margin-top:0.85rem;}
+    .cards-minor{margin-top:0.85rem;display:flex;flex-direction:column;gap:0.6rem;}
     .quiz-card-sm{display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--text);border:0.5px solid var(--border);border-radius:var(--radius-md);padding:0.9rem 1.1rem;background:var(--bg);opacity:0.52;transition:border-color 0.2s,opacity 0.2s,background 0.2s;position:relative;overflow:hidden;}
     .quiz-card-sm:hover{border-color:var(--border2);background:var(--bg2);opacity:0.78;transform:none;}
+    .quiz-card-sm--ecolo{opacity:0.95;}
+    .quiz-card-sm--ecolo:hover{opacity:1;}
+    .quiz-card-sm--centriste{opacity:0.80;}
+    .quiz-card-sm--centriste:hover{opacity:0.90;}
     .sm-icon{font-size:22px;line-height:1;flex-shrink:0;}
     .sm-body{flex:1;min-width:0;}
     .sm-label{font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:2px;}
@@ -67,26 +70,44 @@
 <body>
 <div class="float-don">
   <a class="fk" href="https://ko-fi.com/Bienfaiteur" target="_blank" rel="noopener">☕ Café</a>
-  <a class="ft" href="https://fr.tipeee.com/user/shak-3" target="_blank" rel="noopener">💛 Tip</a>
+  <a class="ft" href="https://fr.tipeee.com/quiz-politique/" target="_blank" rel="noopener">💛 Tip</a>
 </div>
 
 <div class="page">
   <div class="site-header">
     <div class="site-badge">Tests de positionnement politique</div>
     <h1 class="site-title">Qui êtes-vous <em>vraiment</em> ?</h1>
-    <p class="site-subtitle">Trois quiz sans filtre, sans diplomatie, sans pitié. Choisissez votre camp — ou laissez les questions choisir pour vous.</p>
+    <p class="site-subtitle">Quatre quiz sans filtre, sans diplomatie, sans pitié. Choisissez votre camp — ou laissez les questions choisir pour vous.</p>
   </div>
 <div class="cards">
     <a class="quiz-card" href="gauchiste.html">
       <span class="card-icon">✊</span>
       <div class="card-label">Test n°1</div>
       <h2 class="card-title">Suis-je un <em>sale turbo-gauwchiste</em> ?</h2>
-      <p class="card-desc">Bourse, viande, Gramsci, Porsche… Chaque session repart de zéro. Tu ne sauras jamais ce qui tombe.</p>
+      <p class="card-desc">Gramsci, sans-papiers, décroissance, SUV… Pour savoir jusqu'où va votre haine de classe. Spoiler : assez loin.</p>
       <span class="card-cta">Faire le test →</span>
       <div class="card-watermark">🚩</div>
     </a>
     <a class="quiz-card" href="droitard.html">
-      <span class="card-icon">🎩</span>
+      <span class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 72" width="48" height="44" aria-hidden="true">
+  <!-- brim shadow -->
+  <ellipse cx="40" cy="62" rx="36" ry="7" fill="#111" opacity="0.18"/>
+  <!-- brim -->
+  <rect x="6" y="54" width="68" height="8" rx="4" fill="#2a2a2a"/>
+  <rect x="8" y="54" width="64" height="5" rx="2.5" fill="#353535"/>
+  <!-- crown body -->
+  <rect x="18" y="12" width="44" height="44" rx="4" fill="#2a2a2a"/>
+  <!-- crown highlight left -->
+  <rect x="18" y="12" width="7" height="44" rx="3" fill="#363636"/>
+  <!-- crown highlight top -->
+  <rect x="18" y="12" width="44" height="6" rx="3" fill="#3a3a3a"/>
+  <!-- red band -->
+  <rect x="18" y="46" width="44" height="9" rx="1.5" fill="#c0272d"/>
+  <!-- band shine -->
+  <rect x="20" y="47" width="40" height="2.5" rx="1" fill="#d93a3a" opacity="0.5"/>
+  <!-- crown top flat -->
+  <rect x="19" y="11" width="42" height="5" rx="3" fill="#333"/>
+</svg></span>
       <div class="card-label">Test n°2</div>
       <h2 class="card-title">Suis-je un <em>sale facho droitardé</em> ?</h2>
       <p class="card-desc">Flat tax, immigration, libre marché, préférence nationale… Pour savoir jusqu'où ça va chez vous. Spoiler : assez loin.</p>
@@ -95,7 +116,17 @@
     </a>
   </div>
   <div class="cards-minor">
-    <a class="quiz-card-sm" href="centriste.html">
+    <a class="quiz-card-sm quiz-card-sm--ecolo" href="pasteque.html">
+      <span class="sm-icon">🍉</span>
+      <div class="sm-body">
+        <span class="sm-label">Test n°3 — Vert dehors, rouge dedans ?</span>
+        <div class="sm-title">Suis-je une <em>sale pastèque d'escrologiste</em> ?</div>
+        <div class="sm-desc">Compost, A/R Bali, Monsanto, véganisme… Pour savoir si vous sauvez la planète ou juste votre bonne conscience.</div>
+      </div>
+      <span class="sm-cta">Faire le test →</span>
+      <span class="sm-watermark">🌿</span>
+    </a>
+    <a class="quiz-card-sm quiz-card-sm--centriste" href="centriste.html">
       <span class="sm-icon">🌀</span>
       <div class="sm-body">
         <span class="sm-label">Bonus — pour ceux qui ont besoin d'un quiz pour ne pas savoir</span>
@@ -118,7 +149,7 @@
 
 <footer>
   <p>Fait pour rigoler. Ne votez pas en fonction de vos résultats.</p>
-  <p style="margin-top:6px;">Soutenir : <a href="https://ko-fi.com/Bienfaiteur" target="_blank">Ko-fi</a> · <a href="https://ko-fi.com/Bienfaiteur" target="_blank">Tipeee</a></p>
+  <p style="margin-top:6px;">Soutenir : <a href="https://ko-fi.com/Bienfaiteur" target="_blank">Ko-fi</a> · <a href="https://fr.tipeee.com/quiz-politique/" target="_blank">Tipeee</a></p>
 </footer>
 </body>
 </html>
